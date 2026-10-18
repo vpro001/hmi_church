@@ -184,9 +184,56 @@ $upcoming = get_events(true);
     <?php else: ?>
       <div class="empty-state reveal">
         <i class="bi bi-calendar-heart" aria-hidden="true"></i>
-        <h3 class="mt-3">No events are scheduled right now</h3>
-        <p class="mx-auto">New dates are announced on Facebook and in our newsletter.</p>
+        <h3 class="mt-3">No upcoming events scheduled right now</h3>
+        <p class="mx-auto">Check out our previous events below or follow our social channels for newly scheduled gatherings.</p>
         <a class="btn btn-hmi-green" href="<?= h(facebook_url()) ?>" target="_blank" rel="noopener">Follow on Facebook</a>
+      </div>
+    <?php endif; ?>
+
+    <?php
+    $past = Database::fetchAll("SELECT * FROM events WHERE status = 'published' AND start_datetime <= NOW() ORDER BY start_datetime DESC");
+    if (!empty($past)):
+    ?>
+      <div class="mt-5 pt-5 border-top">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+          <div>
+            <p class="eyebrow mb-1">Ministry Archive</p>
+            <h2 class="h3 mb-0 reveal" style="font-family:var(--font-display);">Latest Previous Gatherings</h2>
+          </div>
+          <span class="badge bg-secondary px-3 py-1 rounded-pill small"><?= count($past) ?> Past <?= count($past) === 1 ? 'Event' : 'Events' ?></span>
+        </div>
+
+        <div class="row g-4">
+          <?php foreach ($past as $pe): ?>
+            <div class="col-md-6 reveal">
+              <div class="card border-0 rounded-4 shadow-sm h-100 overflow-hidden bg-white">
+                <div class="row g-0 h-100">
+                  <div class="col-sm-5 position-relative">
+                    <?php if (!empty($pe['featured_image'])): ?>
+                      <img src="<?= h(url($pe['featured_image'])) ?>" alt="<?= h($pe['title']) ?>" class="w-100 h-100 object-fit-cover" style="min-height:180px;" loading="lazy">
+                    <?php else: ?>
+                      <div class="bg-forest w-100 h-100 d-flex align-items-center justify-content-center text-white" style="min-height:180px;">
+                        <i class="bi bi-calendar-check fs-2 text-gold"></i>
+                      </div>
+                    <?php endif; ?>
+                    <span class="badge bg-dark bg-opacity-75 text-white position-absolute top-0 start-0 m-2 small">Concluded</span>
+                  </div>
+                  <div class="col-sm-7 p-3 d-flex flex-column">
+                    <span class="badge-hmi align-self-start mb-1"><?= h($pe['category'] ?? 'Outreach') ?></span>
+                    <h3 class="h6 mb-2" style="font-family:var(--font-display);">
+                      <a href="<?= h(url('event.php?slug=' . $pe['slug'])) ?>" class="text-decoration-none text-forest-950">
+                        <?= h($pe['title']) ?>
+                      </a>
+                    </h3>
+                    <p class="small text-muted mb-2"><i class="bi bi-geo-alt text-gold me-1"></i> <?= h($pe['location'] ?? 'Rivers State') ?></p>
+                    <p class="small text-muted mb-3 flex-grow-1"><?= h(mb_strimwidth($pe['summary'] ?? '', 0, 95, '...')) ?></p>
+                    <a href="<?= h(url('event.php?slug=' . $pe['slug'])) ?>" class="link-arrow small fw-semibold mt-auto">View Event Recap &rarr;</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <?php endforeach; ?>
+        </div>
       </div>
     <?php endif; ?>
   </div>
@@ -194,9 +241,10 @@ $upcoming = get_events(true);
 
 <section class="section section-white">
   <div class="container text-center reveal">
-    <h2>Watch past messages</h2>
-    <p class="lead mx-auto">Catch up on teaching and gatherings on our YouTube channel.</p>
-    <a class="btn btn-hmi-outline btn-lg" href="<?= h(youtube_url()) ?>" target="_blank" rel="noopener"><i class="bi bi-youtube" aria-hidden="true"></i> Open YouTube channel</a>
+    <p class="eyebrow justify-content-center">Watch Past Teachings</p>
+    <h2>Watch Previous Messages &amp; Sermons</h2>
+    <p class="lead mx-auto" style="max-width:600px">Catch up on life-changing biblical marriage teaching and live ministerial broadcasts on our YouTube channel.</p>
+    <a class="btn btn-hmi-outline btn-lg" href="<?= h(youtube_url()) ?>" target="_blank" rel="noopener"><i class="bi bi-youtube text-danger me-1" aria-hidden="true"></i> Open YouTube Channel</a>
   </div>
 </section>
 

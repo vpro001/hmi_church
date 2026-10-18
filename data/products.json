@@ -1,52 +1,52 @@
 [
-  {
-    "id": "foundation-for-living",
-    "title": "Foundation for Living",
-    "category": "Christian e-book",
-    "price": 13500,
-    "format": "E-book (digital)",
-    "cover": "v2",
-    "image": "",
-    "description": ""
-  },
-  {
-    "id": "i-want-to-marry",
-    "title": "I Want To Marry: WHY. HOW. WHAT.",
-    "category": "Christian e-book",
-    "price": 12000,
-    "format": "E-book (digital)",
-    "cover": "v3",
-    "image": "",
-    "description": ""
-  },
-  {
-    "id": "love-portion",
-    "title": "Love Portion",
-    "category": "Christian e-book",
-    "price": 15000,
-    "format": "E-book (digital)",
-    "cover": "v4",
-    "image": "",
-    "description": ""
-  },
-  {
-    "id": "the-logics-of-parenting",
-    "title": "The Logics of Parenting: A clinical approach",
-    "category": "Christian e-book",
-    "price": 18000,
-    "format": "E-book (digital)",
-    "cover": "v2",
-    "image": "",
-    "description": ""
-  },
-  {
-    "id": "the-understanding-of-marriage",
-    "title": "The Understanding of Marriage",
-    "category": "Christian e-book",
-    "price": 15000,
-    "format": "E-book (digital)",
-    "cover": "v3",
-    "image": "",
-    "description": ""
-  }
+    {
+        "id": "foundation-for-living",
+        "title": "Foundation for Living",
+        "category": "Christian e-book",
+        "price": 13500,
+        "format": "E-book (digital)",
+        "cover": "v2",
+        "image": "assets/img/live/book-foundation-for-living.jpg",
+        "description": "Living life is quite a whole lot of responsibility and hard work. Life itself is an investment. God made an unquantifiable quantum investment in man, so man is a creative being. Dealing with lacks; increase and refinement are his calling. Today it’s no longer of breathing or being alive that matters. It’s living that counts. To live out one’s life by being relevant and fulfilled ought to be the preoccupation of all today. People wonder how they could get to live this wonderful, purposeful, and rewarding life when nothing seems to be in balance.\n\nHow could they start when they have `nothing’. May I tell you here that nothing is going to improve by speculation, to the extent of wiping off the sweats on the brows of anyone, but as many as will engage the wisdom of God, which are espoused herein, will receive the wherewithal to navigate their life in the now. These are critical issues explored: Foundation Capital. Sourcing. The role of Talent and Passion. Inherent Potentials. Winning Attitude. Tapping Environment Resources. Start from Scratch to Top. Activating Increase. Managing and Sustaining Increase."
+    },
+    {
+        "id": "i-want-to-marry",
+        "title": "I Want To Marry: WHY. HOW. WHAT.",
+        "category": "Christian e-book",
+        "price": 12000,
+        "format": "E-book (digital)",
+        "cover": "v2",
+        "image": "assets/img/live/book-i-want-to-marry.jpg",
+        "description": "The title of this wonderful book is apt and concise. It is a declaration – a personal declaration from you. Marriage is beautiful and good. It is God’s will for you. Discover biblical clarity and practical wisdom on preparing your heart, discerning God’s will, and building an enduring marriage foundation."
+    },
+    {
+        "id": "love-portion",
+        "title": "Love Portion",
+        "category": "Christian e-book",
+        "price": 15000,
+        "format": "E-book (digital)",
+        "cover": "v2",
+        "image": "assets/img/live/book-love-portion.jpg",
+        "description": "LOVE IS WHERE DESERTS BECOME OCEAN OF WATERS AND THE HEART IS HER CITADEL. The greatest and formidable enemy of marriage is the lack of knowledge of what marriage is and for. This insightful book reveals the foundational spiritual ingredients and emotional nourishment required to keep love vibrant and enduring."
+    },
+    {
+        "id": "the-logics-of-parenting",
+        "title": "The Logics of Parenting: A clinical approach",
+        "category": "Christian e-book",
+        "price": 18000,
+        "format": "E-book (digital)",
+        "cover": "v2",
+        "image": "assets/img/live/book-the-logics-of-parenting.gif",
+        "description": "Whether it is dysfunctional personality, marriage, leadership, institutions, etc. parenting will constitute so much of its turnout. Rev. Ogboo Akujuobi brings clinical and spiritual insights into raising godly, resilient, and well-balanced children in today’s demanding world."
+    },
+    {
+        "id": "the-understanding-of-marriage",
+        "title": "The Understanding of Marriage",
+        "category": "Christian e-book",
+        "price": 15000,
+        "format": "E-book (digital)",
+        "cover": "v2",
+        "image": "assets/img/live/book-the-understanding-of-marriage.jpg",
+        "description": "Marriage is LOVE and love is SACRIFICE. Remove Sacrifice, Love is an empty word. Explore the divine blueprint of marriage, the true cost and reward of covenant commitment, and how sacrificial love transforms conflict into lasting harmony."
+    }
 ]

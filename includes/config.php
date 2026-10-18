@@ -41,7 +41,7 @@ function get_site_config(): array {
         'site_phones' => ['+234 704 222 6633', '+234 818 179 8886'],
         'site_phones_raw' => ['+2347042226633', '+2348181798886'],
         'site_address' => 'Mercyland Central / Diamond Estate, Rivers State, Nigeria',
-        'site_hours' => 'Monday to Saturday, 8:00 am to 5:00 pm',
+        'site_hours' => 'Mon – Sat: 8:00 am – 5:00 pm, Sunday: CLOSED',
         'site_maps_query' => 'Mercyland Central Diamond Estate Rivers State Nigeria',
         'facebook_url' => 'https://www.facebook.com/profile.php?id=61565801562860',
         'youtube_url' => 'https://youtube.com/@healingmymarriageinternational',
@@ -101,6 +101,7 @@ if ($siteConfig) {
 const NAV = [
     ['key' => 'home',       'label' => 'Home',       'href' => 'index.php'],
     ['key' => 'about',      'label' => 'About',      'href' => 'about.php'],
+    ['key' => 'community',  'label' => 'Community',  'href' => 'community.php'],
     ['key' => 'counseling', 'label' => 'Counseling', 'href' => 'counseling.php'],
     ['key' => 'programs',   'label' => 'Programs',   'href' => 'programs.php'],
     ['key' => 'events',     'label' => 'Events',     'href' => 'events.php'],

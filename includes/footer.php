@@ -27,7 +27,7 @@
         <a class="footer-logo" href="<?= h(url('index.php')) ?>" aria-label="Home">
           <img src="<?= h(asset('img/logo.jpeg')) ?>" alt="Healing My-Marriage International Ministry, Inc." width="508" height="286" loading="lazy">
         </a>
-        <p class="mt-3">A faith-centered ministry helping couples and families reposition, refix and rekindle what God has joined together.</p>
+        <p class="mt-3">At Healing My-Marriage International Ministry (HMI), we understand that marriage is a journey filled with both beautiful moments and challenging times. We are poised to build families of God through biblical and vertical solutions.</p>
         <div class="d-flex gap-3 social">
           <a href="<?= h(facebook_url()) ?>" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
           <a href="<?= h(youtube_url()) ?>" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
