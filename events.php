@@ -242,7 +242,7 @@ $upcoming = get_events(true);
 <section class="section section-white">
   <div class="container text-center reveal">
     <p class="eyebrow justify-content-center">Watch Past Teachings</p>
-    <h2>Watch Previous Messages &amp; Sermons</h2>
+    <h2>Watch Previous Messages & Sermons</h2>
     <p class="lead mx-auto" style="max-width:600px">Catch up on life-changing biblical marriage teaching and live ministerial broadcasts on our YouTube channel.</p>
     <a class="btn btn-hmi-outline btn-lg" href="<?= h(youtube_url()) ?>" target="_blank" rel="noopener"><i class="bi bi-youtube text-danger me-1" aria-hidden="true"></i> Open YouTube Channel</a>
   </div>

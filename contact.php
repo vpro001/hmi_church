@@ -51,7 +51,7 @@ $maps = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode(SITE['
                 <i class="bi bi-telephone-fill" aria-hidden="true"></i>
               </div>
               <div>
-                <strong class="d-block text-forest-950 mb-1">Call for Help &amp; Inquiries</strong>
+                <strong class="d-block text-forest-950 mb-1">Call for Help & Inquiries</strong>
                 <a href="tel:+2347042226633" class="text-decoration-none text-forest fw-semibold d-block small">+234 704 222 6633</a>
                 <a href="tel:+2348181798886" class="text-decoration-none text-forest fw-semibold d-block small">+234 818 179 8886</a>
               </div>

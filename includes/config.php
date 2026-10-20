@@ -106,7 +106,7 @@ const NAV = [
     ['key' => 'programs',   'label' => 'Programs',   'href' => 'programs.php'],
     ['key' => 'events',     'label' => 'Events',     'href' => 'events.php'],
     ['key' => 'live',       'label' => 'Live',       'href' => 'live.php'],
-    ['key' => 'resources',  'label' => 'News & Updates', 'href' => 'resources.php'],
+    ['key' => 'blog',       'label' => 'Blog',       'href' => 'blog.php'],
     ['key' => 'shop',       'label' => 'Shop',       'href' => 'shop.php'],
     ['key' => 'contact',    'label' => 'Contact',    'href' => 'contact.php'],
 ];

@@ -4,7 +4,7 @@ $page_title = 'Ministry Programs & Classes';
 $page_desc  = 'Marriage enrichment, family support, the Supporting Youths Initiative, DIY special classes, and leadership training for ministers from Healing My-Marriage International in Rivers State, Nigeria.';
 $page_path  = 'programs.php';
 require __DIR__ . '/includes/header.php';
-$hero_title = 'Programs for Marriages, Families &amp; Leaders';
+$hero_title = 'Programs for Marriages, Families & Leaders';
 $hero_sub   = 'Transformational tracks and 5 Do-It-Yourself (DIY) special classes rooted in biblical truth and shaped for real life.';
 require __DIR__ . '/includes/page-hero.php';
 ?>
@@ -81,7 +81,7 @@ require __DIR__ . '/includes/page-hero.php';
         
         <ul class="checklist mt-4">
           <li><i class="bi bi-check-circle-fill text-gold" aria-hidden="true"></i><span><strong>Pre-marital readiness:</strong> Equipping youth and young adults to understand eligibility, character, and godly courtship.</span></li>
-          <li><i class="bi bi-check-circle-fill text-gold" aria-hidden="true"></i><span><strong>Mentorship &amp; life skills:</strong> Career encouragement, spiritual accountability, and emotional intelligence.</span></li>
+          <li><i class="bi bi-check-circle-fill text-gold" aria-hidden="true"></i><span><strong>Mentorship & life skills:</strong> Career encouragement, spiritual accountability, and emotional intelligence.</span></li>
           <li><i class="bi bi-check-circle-fill text-gold" aria-hidden="true"></i><span><strong>Preventing family dysfunction:</strong> Breaking cycles of trauma and violence before marriage begins.</span></li>
         </ul>
         
@@ -194,7 +194,7 @@ require __DIR__ . '/includes/page-hero.php';
         <div class="hmi-card h-100 p-4 border-0 shadow-sm d-flex flex-column">
           <div class="d-flex justify-content-between align-items-center mb-3">
             <span class="badge bg-gold text-forest-950 fw-bold px-3 py-1 rounded-pill small">Class 04</span>
-            <span class="badge bg-forest-subtle text-forest small">Parenting &amp; Childcare</span>
+            <span class="badge bg-forest-subtle text-forest small">Parenting & Childcare</span>
           </div>
           <h3 class="h5 mb-2 text-forest-900" style="font-family:var(--font-display);">Logics of Parenting</h3>
           <p class="small text-muted mb-4 flex-grow-1">
@@ -211,7 +211,7 @@ require __DIR__ . '/includes/page-hero.php';
         <div class="hmi-card h-100 p-4 border-0 shadow-sm d-flex flex-column">
           <div class="d-flex justify-content-between align-items-center mb-3">
             <span class="badge bg-gold text-forest-950 fw-bold px-3 py-1 rounded-pill small">Class 05</span>
-            <span class="badge bg-forest-subtle text-forest small">For Ministers &amp; Leaders</span>
+            <span class="badge bg-forest-subtle text-forest small">For Ministers & Leaders</span>
           </div>
           <h3 class="h5 mb-2 text-forest-900" style="font-family:var(--font-display);">Marriage Leadership</h3>
           <p class="small text-muted mb-4 flex-grow-1">

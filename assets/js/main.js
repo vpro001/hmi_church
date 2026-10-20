@@ -66,10 +66,22 @@
         if (show) shown++;
       });
       if (empty) empty.hidden = shown !== 0;
+      var countEl = document.getElementById('articlesCount');
+      if (countEl) countEl.textContent = shown;
     }
     if (search) {
       var params = new URLSearchParams(window.location.search);
       if (params.get('q')) search.value = params.get('q');
+      if (params.get('cat')) {
+        var catVal = params.get('cat');
+        chips.forEach(function (x) {
+          if (x.getAttribute('data-cat') === catVal) {
+            chips.forEach(function (b) { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+            x.classList.add('active'); x.setAttribute('aria-pressed', 'true');
+            cat = catVal;
+          }
+        });
+      }
       search.addEventListener('input', apply);
     }
     chips.forEach(function (b) {
@@ -83,6 +95,7 @@
     apply();
   }
   setupFilter('#resourceList', 'resourceSearch', '.pill-filters');
+  setupFilter('#blogList', 'blogSearch', '.pill-filters');
 
   /* ---------- Event countdown ---------- */
   [].forEach.call(document.querySelectorAll('[data-countdown]'), function (el) {

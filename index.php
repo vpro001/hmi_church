@@ -92,7 +92,7 @@ $products = get_products();
             <div class="col-lg-7">
               <p class="eyebrow eyebrow-light">Healing My-Marriage Outreach</p>
               <h2>Supporting Youths <em>Initiative</em></h2>
-              <p class="lead mt-3">Building tomorrow&'s leaders by investing in young people today. We provide character development, spiritual grounding, and vital preparation for future relationships and godly homes.</p>
+              <p class="lead mt-3">Building tomorrow's leaders by investing in young people today. We provide character development, spiritual grounding, and vital preparation for future relationships and godly homes.</p>
               <div class="cta-row">
                 <a class="btn btn-hmi-green btn-lg" href="<?= h(url('programs.php#youth')) ?>">Explore Youth Initiative</a>
                 <a class="btn btn-hmi-ghost btn-lg" href="<?= h(url('counseling.php#request')) ?>">Get counseled</a>
@@ -105,12 +105,12 @@ $products = get_products();
                   <div class="icon-chip green m-0"><i class="bi bi-mortarboard-fill"></i></div>
                   <div>
                     <h3 class="h5 text-white mb-0">Building Tomorrow's Leaders</h3>
-                    <small class="text-gold-lt">Supporting Youths Initiative</small>
+                    <small class="text-gold-lt fw-semibold">Supporting Youths Initiative</small>
                   </div>
                 </div>
-                <p class="small text-white-50 mb-3">Equipping youth and singles with biblical clarity to make wise relationship choices and build fulfilling, God-honoring lives.</p>
+                <p class="small text-white-85 mb-3">Equipping youth and singles with biblical clarity to make wise relationship choices and build fulfilling, God-honoring lives.</p>
                 <div class="border-top border-white-50 pt-3 d-flex justify-content-between align-items-center">
-                  <span class="badge bg-gold text-dark fw-bold px-3 py-2 rounded-pill">Character &bull; Faith &bull; Future</span>
+                  <span class="badge bg-gold text-forest-950 fw-bold px-3 py-2 rounded-pill">Character &bull; Faith &bull; Future</span>
                   <a href="<?= h(url('programs.php#youth')) ?>" class="text-gold-lt text-decoration-none small fw-semibold">Learn more &rarr;</a>
                 </div>
               </div>
@@ -126,11 +126,11 @@ $products = get_products();
         <div class="container position-relative py-5">
           <div class="row align-items-center g-5 py-lg-4">
             <div class="col-lg-7">
-              <p class="eyebrow eyebrow-light">Pastoral &amp; Leadership Development</p>
-              <h2>Marriage &amp; Family Leadership for <em>Ministers</em></h2>
+              <p class="eyebrow eyebrow-light">Pastoral & Leadership Development</p>
+              <h2>Marriage & Family Leadership for <em>Ministers</em></h2>
               <p class="lead mt-3">Leadership with love and biblical wisdom. Equipping pastors, ministry leaders, and marriage mentors with proven practical and theological tools to guide couples and shepherd families.</p>
               <div class="cta-row">
-                <a class="btn btn-gold btn-lg text-dark fw-bold" href="<?= h(url('programs.php#ministers')) ?>">Ministers&rsquo; Track</a>
+                <a class="btn btn-gold btn-lg fw-bold" href="<?= h(url('programs.php#ministers')) ?>">Ministers&rsquo; Track</a>
                 <a class="btn btn-hmi-ghost btn-lg" href="<?= h(url('contact.php')) ?>">Contact Leadership</a>
               </div>
               <p class="hero-note"><i class="bi bi-award-fill text-gold" aria-hidden="true"></i> Strengthening the leaders who strengthen God's church and people.</p>
@@ -141,12 +141,12 @@ $products = get_products();
                   <div class="icon-chip m-0"><i class="bi bi-book-half"></i></div>
                   <div>
                     <h3 class="h5 text-white mb-0">Leadership with Love</h3>
-                    <small class="text-gold-lt">Biblical &amp; Practical Wisdom</small>
+                    <small class="text-gold-lt fw-semibold">Biblical & Practical Wisdom</small>
                   </div>
                 </div>
-                <p class="small text-white-50 mb-3">Practical mentorship, clinical case insights, and biblical counsel frameworks for pastors and counselors in frontline family ministry.</p>
+                <p class="small text-white-85 mb-3">Practical mentorship, clinical case insights, and biblical counsel frameworks for pastors and counselors in frontline family ministry.</p>
                 <div class="border-top border-white-50 pt-3 d-flex justify-content-between align-items-center">
-                  <span class="badge bg-gold text-dark fw-bold px-3 py-2 rounded-pill">Pastoral Track</span>
+                  <span class="badge bg-gold text-forest-950 fw-bold px-3 py-2 rounded-pill">Pastoral Track</span>
                   <a href="<?= h(url('programs.php#ministers')) ?>" class="text-gold-lt text-decoration-none small fw-semibold">Explore curriculum &rarr;</a>
                 </div>
               </div>
@@ -255,7 +255,7 @@ $products = get_products();
         <p class="lead fw-semibold text-forest-950 mb-3">HMI is a Marriage/Family matters solutions Hub. We are building nations out of marriages.</p>
         <blockquote class="founder-quote">Why are we doing what we do? When I see cracked marriage. When I see broken home and unhappy couple with children in disarray my heart bleeds. I know the devastation and frustration people suffer from difficult and unbeneficial marriage. I know the seemingly lifelong consequences on the products of that union, and how such will be lost from happiness and fulfillment all through their life, and how the same narrative may continue in the next generation, if they were not rescued. I know this too well because I was involved. Don’t underestimate the ramifications of family disorder.</blockquote>
         <p class="founder-name">Rev. Ogboo Akujuobi, PhD</p>
-        <p class="founder-role">Founder &amp; Serving Overseer</p>
+        <p class="founder-role">Founder & Serving Overseer</p>
         
         <div class="mt-4 pt-3 border-top">
           <h3 class="h6 text-forest-950 text-uppercase fw-bold letter-spacing-1 mb-3">Why Choose Our Counseling Services?</h3>
@@ -318,7 +318,7 @@ $products = get_products();
 <section class="section section-cream2" aria-labelledby="pillarsTitle">
   <div class="container">
     <div class="section-head center reveal">
-      <p class="eyebrow">Our Programs &amp; Initiatives</p>
+      <p class="eyebrow">Our Programs & Initiatives</p>
       <h2 id="pillarsTitle">Support for every part of the family</h2>
       <p class="lead">Counseling, young people and the leaders who serve them &mdash; three works, one heart for the family.</p>
     </div>
@@ -328,7 +328,7 @@ $products = get_products();
         <div class="pillar-scrim" aria-hidden="true"></div>
         <div class="pillar-body">
           <span class="k">Counseling</span>
-          <h3>Marriage &amp; Family Counseling</h3>
+          <h3>Marriage & Family Counseling</h3>
           <p>Confidential, personalized sessions that bring biblical wisdom together with practical help for the challenges you face.</p>
           <span class="link-arrow">Learn more</span>
         </div>
@@ -383,27 +383,98 @@ $products = get_products();
         <h2 id="booksTitle" class="mb-1">Recent Books</h2>
         <p class="text-muted mb-0">Follow our latest books and thoughts focused literary library by Rev. Ogboo Akujuobi</p>
       </div>
-      <a class="link-arrow" href="<?= h(url('shop.php')) ?>">Visit book shop</a>
+      <a class="link-arrow" href="<?= h(url('shop.php')) ?>">Visit Bookstore</a>
     </div>
 
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-5 g-4">
-      <?php foreach ($products as $book): ?>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-3 g-4 justify-content-center">
+      <?php foreach (array_slice($products, 0, 3) as $i => $p):
+        $onSale = !empty($p['sale_price']) && $p['sale_price'] < $p['price'];
+        $coverVariant = 'v' . (($i % 4) + 1);
+        $cleanDesc = !empty($p['short_description']) ? $p['short_description'] : ($p['description'] ?? '');
+        $cleanDesc = rtrim(preg_replace('/\.\.\.*$/', '', trim($cleanDesc)));
+        $discountPct = $onSale ? round((($p['price'] - $p['sale_price']) / $p['price']) * 100) : 0;
+      ?>
         <div class="col reveal">
-          <article class="home-book-card">
-            <div class="home-book-thumb">
-              <a href="<?= h(url('product.php?slug=' . $book['slug'])) ?>" class="d-block w-100 text-center" title="<?= h($book['title']) ?>">
-                <img src="<?= h(url($book['cover_image'])) ?>" alt="<?= h($book['title']) ?>" loading="lazy">
+          <article class="product-card">
+            <div class="product-media">
+              <span class="badge-format"><i class="bi bi-file-earmark-pdf-fill" aria-hidden="true"></i> <?= h($p['format'] ?? 'E-Book') ?></span>
+
+              <?php if ($onSale): ?>
+                <span class="badge-sale-pill"><i class="bi bi-tag-fill me-1" aria-hidden="true"></i> <?= $discountPct > 0 ? '-' . $discountPct . '%' : 'Sale' ?></span>
+              <?php elseif (!empty($p['is_featured'])): ?>
+                <span class="badge-popular"><i class="bi bi-star-fill me-1" aria-hidden="true"></i> Featured</span>
+              <?php endif; ?>
+
+              <a class="product-media-link" href="<?= h(url('product.php?slug=' . $p['slug'])) ?>" aria-label="View details of <?= h($p['title']) ?>">
+                <?php if (!empty($p['cover_image'])): ?>
+                  <img class="product-img" src="<?= h(url($p['cover_image'])) ?>" alt="Cover of <?= h($p['title']) ?>" loading="lazy">
+                <?php else: ?>
+                  <div class="book-cover <?= h($coverVariant) ?>" role="img" aria-label="Cover of <?= h($p['title']) ?>">
+                    <span class="bk-tag">E-book</span>
+                    <span class="bk-title"><?= h($p['title']) ?></span>
+                    <span class="bk-by">Healing My-Marriage International</span>
+                  </div>
+                <?php endif; ?>
               </a>
+
+              <div class="product-quick-view-wrap">
+                <a href="<?= h(url('product.php?slug=' . $p['slug'])) ?>" class="btn-quick-view">
+                  <i class="bi bi-eye-fill me-1" aria-hidden="true"></i> Quick View
+                </a>
+              </div>
             </div>
-            <div class="home-book-body">
-              <span class="badge bg-forest-subtle text-forest border align-self-start px-2 py-1 rounded-pill small mb-2">E-Book</span>
-              <h3 class="home-book-title">
-                <a href="<?= h(url('product.php?slug=' . $book['slug'])) ?>"><?= h($book['title']) ?></a>
+
+            <div class="product-card-body">
+              <div class="product-meta-row">
+                <span class="product-cat-tag"><?= h($p['category_name'] ?? 'Christian E-Book') ?></span>
+                <span class="product-delivery-tag"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i> Instant</span>
+              </div>
+
+              <h3 class="product-title">
+                <a href="<?= h(url('product.php?slug=' . $p['slug'])) ?>"><?= h($p['title']) ?></a>
               </h3>
-              <p class="home-book-desc"><?= h(mb_strimwidth($book['short_description'] ?? $book['description'] ?? '', 0, 95, '...')) ?></p>
-              <div class="home-book-footer">
-                <span class="home-book-price"><?= money((int)$book['price']) ?></span>
-                <a href="<?= h(url('product.php?slug=' . $book['slug'])) ?>" class="btn btn-sm btn-outline-forest">View Book</a>
+
+              <?php if (!empty($cleanDesc)): ?>
+                <p class="product-synopsis"><?= h($cleanDesc) ?></p>
+              <?php endif; ?>
+
+              <div class="product-trust-row">
+                <div class="rating-stars" aria-label="5 stars">
+                  <i class="bi bi-star-fill" aria-hidden="true"></i>
+                  <i class="bi bi-star-fill" aria-hidden="true"></i>
+                  <i class="bi bi-star-fill" aria-hidden="true"></i>
+                  <i class="bi bi-star-fill" aria-hidden="true"></i>
+                  <i class="bi bi-star-fill" aria-hidden="true"></i>
+                </div>
+                <span class="rating-label">Biblical Guidance</span>
+              </div>
+
+              <div class="product-footer">
+                <div class="product-pricing">
+                  <?php if ($onSale): ?>
+                    <div class="price-current is-sale"><?= money($p['sale_price']) ?></div>
+                    <div class="price-original"><?= money($p['price']) ?></div>
+                    <span class="price-save-badge">Save <?= money($p['price'] - $p['sale_price']) ?></span>
+                  <?php else: ?>
+                    <span class="price-label">Price</span>
+                    <div class="price-current"><?= money($p['price']) ?></div>
+                  <?php endif; ?>
+                </div>
+
+                <div class="product-actions">
+                  <?php if (is_customer()): ?>
+                    <button class="btn btn-cart-action add-to-cart" type="button" data-id="<?= h($p['slug']) ?>" data-title="<?= h($p['title']) ?>" data-price="<?= (int)($onSale ? $p['sale_price'] : $p['price']) ?>">
+                      <i class="bi bi-bag-plus-fill" aria-hidden="true"></i> <span>Add to Cart</span>
+                    </button>
+                  <?php else: ?>
+                    <a href="<?= h(url('login.php?redirect=' . urlencode('index.php#books') . '&notice=login_required')) ?>" class="btn btn-cart-action" title="Sign in to add to cart">
+                      <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> <span>Sign In to Buy</span>
+                    </a>
+                  <?php endif; ?>
+                  <a href="<?= h(url('product.php?slug=' . $p['slug'])) ?>" class="btn-card-detail" title="View details" aria-label="View details of <?= h($p['title']) ?>">
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                  </a>
+                </div>
               </div>
             </div>
           </article>
@@ -493,7 +564,7 @@ $products = get_products();
 
                 <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto gap-2">
                   <a class="btn btn-sm btn-hmi-green" href="<?= h(url('event.php?slug=' . $e['slug'])) ?>">
-                    Details &amp; Register <i class="bi bi-arrow-right ms-1"></i>
+                    Details & Register <i class="bi bi-arrow-right ms-1"></i>
                   </a>
                   <?php if (!empty($e['featured_image'])): ?>
                     <button type="button" class="btn btn-sm btn-outline-forest" data-bs-toggle="modal" data-bs-target="#flyerModal-home-<?= $e['id'] ?>">
@@ -549,10 +620,10 @@ $products = get_products();
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 section-head mb-4 reveal" style="max-width:none">
       <div>
         <p class="eyebrow">Blog</p>
-        <h2 id="blogTitle" class="mb-1">Recent News &amp; Updates</h2>
+        <h2 id="blogTitle" class="mb-1">Recent News & Updates</h2>
         <p class="text-muted mb-0">Follow our latest news and thoughts which focuses exclusively on marriage, faith, and family life updates.</p>
       </div>
-      <a class="link-arrow" href="<?= h(url('resources.php')) ?>">All resources</a>
+      <a class="link-arrow" href="<?= h(url('blog.php')) ?>">View All Articles &rarr;</a>
     </div>
     <div class="row g-4">
       <?php foreach ($posts as $p): ?>

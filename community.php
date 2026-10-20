@@ -4,7 +4,7 @@ $page_title = 'Community & Partners';
 $page_desc  = 'Partner with Healing My-Marriage International. Join our community of vision partners and dedicated stakeholders building nations out of marriages.';
 $page_path  = 'community.php';
 require __DIR__ . '/includes/header.php';
-$hero_title = 'Community &amp; Partners';
+$hero_title = 'Community & Partners';
 $hero_sub   = 'Joining hands with vision partners and dedicated stakeholders to restore marriages and build nations.';
 require __DIR__ . '/includes/page-hero.php';
 
@@ -17,11 +17,11 @@ $err = $f['errors'] ?? [];
   <div class="container">
     <div class="row g-5 align-items-center">
       <div class="col-lg-6 reveal">
-        <p class="eyebrow">Community &amp; Covenant</p>
+        <p class="eyebrow">Community & Covenant</p>
         <h2 id="commIntroTitle">We are building nations out of marriages</h2>
         <div class="prose">
           <p class="lead">At Healing My-Marriage International Ministry (HMI), we believe that healthy families are not built in isolation &mdash; they thrive within a strong, supportive, and faith-filled community.</p>
-          <p>Our Community brings together committed couples, singles, ministry leaders, and professionals dedicated to standing against family breakdown. Whether you are called to support financially as an <strong>HMI &amp; I Partner</strong> or serve actively on the ground as a <strong>Stakeholder</strong>, there is a place for you in this divine assignment.</p>
+          <p>Our Community brings together committed couples, singles, ministry leaders, and professionals dedicated to standing against family breakdown. Whether you are called to support financially as an <strong>HMI & I Partner</strong> or serve actively on the ground as a <strong>Stakeholder</strong>, there is a place for you in this divine assignment.</p>
         </div>
         <div class="d-flex flex-wrap gap-3 mt-4">
           <a class="btn btn-hmi-red btn-lg" href="#join"><i class="bi bi-people-fill me-1"></i> Become a Partner</a>
@@ -43,7 +43,7 @@ $err = $f['errors'] ?? [];
 <section class="section section-cream2" aria-labelledby="pillarsTitle">
   <div class="container">
     <div class="section-head center reveal">
-      <p class="eyebrow">Partners &amp; Stakeholders</p>
+      <p class="eyebrow">Partners & Stakeholders</p>
       <h2 id="pillarsTitle">Two ways to serve the vision</h2>
       <p class="lead">Every mission requires faithful visionaries and hands-on workers. Together, we keep the work of marriage restoration moving forward.</p>
     </div>
@@ -54,14 +54,14 @@ $err = $f['errors'] ?? [];
         <div class="hmi-card h-100 p-4 p-md-5">
           <div class="icon-chip"><i class="bi bi-heart-fill" aria-hidden="true"></i></div>
           <p class="eyebrow mb-1">Vision Partners</p>
-          <h3 class="h3 mb-3" style="font-family:var(--font-display);">HMI &amp; I (Partners)</h3>
+          <h3 class="h3 mb-3" style="font-family:var(--font-display);">HMI & I (Partners)</h3>
           <p class="lead text-forest-950 mb-3">Partners who share the heartbeat of HMI and invest to keep the mission alive.</p>
           <div class="prose mb-4">
             <p>These are Partners who share the vision of HMI. They invest money and other resources to keep HMI programs and missions going. They supervise HMI missions and operations, ensuring that the work reaches every community in need.</p>
             <p class="mb-0">Partners are eligible nominees to the <strong>Supervisory Council</strong>, providing stewardship, spiritual counsel, and strategic oversight.</p>
           </div>
           <ul class="checklist mt-auto pt-3 border-top">
-            <li><i class="bi bi-check-circle-fill text-gold" aria-hidden="true"></i><span>Financial &amp; resource investment</span></li>
+            <li><i class="bi bi-check-circle-fill text-gold" aria-hidden="true"></i><span>Financial & resource investment</span></li>
             <li><i class="bi bi-check-circle-fill text-gold" aria-hidden="true"></i><span>Supervision of HMI missions and operations</span></li>
             <li><i class="bi bi-check-circle-fill text-gold" aria-hidden="true"></i><span>Nominees to the Supervisory Council</span></li>
           </ul>
@@ -80,9 +80,9 @@ $err = $f['errors'] ?? [];
             <p class="mb-0">They organize and set up our event venues, promote and advertise our meetings and literary products, and serve with love and excellence as personnel at all ministry functions.</p>
           </div>
           <ul class="checklist mt-auto pt-3 border-top">
-            <li><i class="bi bi-check-circle-fill text-success" aria-hidden="true"></i><span>Venue setup &amp; technical logistics</span></li>
-            <li><i class="bi bi-check-circle-fill text-success" aria-hidden="true"></i><span>Promoting meetings, literature &amp; events</span></li>
-            <li><i class="bi bi-check-circle-fill text-success" aria-hidden="true"></i><span>Service personnel &amp; hospitality at functions</span></li>
+            <li><i class="bi bi-check-circle-fill text-success" aria-hidden="true"></i><span>Venue setup & technical logistics</span></li>
+            <li><i class="bi bi-check-circle-fill text-success" aria-hidden="true"></i><span>Promoting meetings, literature & events</span></li>
+            <li><i class="bi bi-check-circle-fill text-success" aria-hidden="true"></i><span>Service personnel & hospitality at functions</span></li>
           </ul>
         </div>
       </div>
@@ -113,7 +113,7 @@ $err = $f['errors'] ?? [];
       <div class="col-md-6 col-lg-4 reveal">
         <div class="commitment-card h-100">
           <div class="d-flex justify-content-between align-items-center mb-2">
-            <h4><i class="bi bi-mortarboard-fill"></i> Training &amp; Mentorship</h4>
+            <h4><i class="bi bi-mortarboard-fill"></i> Training & Mentorship</h4>
             <span class="badge bg-forest text-white px-2 py-1 rounded-pill small">100% Free</span>
           </div>
           <p>Specialized DIY training sessions, family leadership workshops, and personal mentorship.</p>
@@ -143,7 +143,7 @@ $err = $f['errors'] ?? [];
       <div class="col-md-6 col-lg-4 reveal">
         <div class="commitment-card h-100">
           <div class="d-flex justify-content-between align-items-center mb-2">
-            <h4><i class="bi bi-diagram-3-fill"></i> Fellowship &amp; Network</h4>
+            <h4><i class="bi bi-diagram-3-fill"></i> Fellowship & Network</h4>
             <span class="badge bg-forest text-white px-2 py-1 rounded-pill small">100% Connected</span>
           </div>
           <p>Meaningful networking with godly couples, Christian professionals, and leaders across Nigeria.</p>
@@ -226,8 +226,8 @@ $err = $f['errors'] ?? [];
               <div class="col-12">
                 <label class="form-label" for="part_category">I wish to join as</label>
                 <select class="form-select" id="part_category" name="subject">
-                  <option value="HMI &amp; I Vision Partner">HMI &amp; I (Vision Partner &mdash; Financial / Resource Support)</option>
-                  <option value="Stakeholder Volunteer">Stakeholder (Workers Committee &mdash; Events &amp; Logistics)</option>
+                  <option value="HMI & I Vision Partner">HMI & I (Vision Partner &mdash; Financial / Resource Support)</option>
+                  <option value="Stakeholder Volunteer">Stakeholder (Workers Committee &mdash; Events & Logistics)</option>
                   <option value="Both Partner and Stakeholder">Both Partner and Stakeholder</option>
                   <option value="General Community Inquiry">General Community Inquiry</option>
                 </select>

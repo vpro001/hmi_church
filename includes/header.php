@@ -102,9 +102,11 @@ $schema = [
         </div>
         <div class="offcanvas-body align-items-lg-center">
           <ul class="navbar-nav ms-lg-auto me-lg-3">
-            <?php foreach (NAV as $item): ?>
+            <?php foreach (NAV as $item): 
+              $isActive = ($page_key === $item['key']) || ($item['key'] === 'blog' && $page_key === 'resources');
+            ?>
               <li class="nav-item">
-                <a class="nav-link<?= $page_key === $item['key'] ? ' active' : '' ?>" href="<?= h(url($item['href'])) ?>"<?= $page_key === $item['key'] ? ' aria-current="page"' : '' ?>>
+                <a class="nav-link<?= $isActive ? ' active' : '' ?>" href="<?= h(url($item['href'])) ?>"<?= $isActive ? ' aria-current="page"' : '' ?>>
                   <?= h($item['label']) ?>
                   <?php if ($item['key'] === 'live' && is_currently_live()): ?>
                     <span class="live-dot-pulse ms-1" title="Broadcasting Live Now"></span>
@@ -113,7 +115,7 @@ $schema = [
               </li>
             <?php endforeach; ?>
           </ul>
-          <form class="nav-search" role="search" action="<?= h(url('resources.php')) ?>" method="get">
+          <form class="nav-search" role="search" action="<?= h(url('blog.php')) ?>" method="get">
             <label class="visually-hidden" for="navSearch">Search articles and events</label>
             <input id="navSearch" class="form-control" type="search" name="q" placeholder="Search">
             <button type="submit" aria-label="Search"><i class="bi bi-search"></i></button>

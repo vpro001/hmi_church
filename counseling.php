@@ -17,7 +17,7 @@ $err = $f['errors'] ?? [];
   <div class="container">
     <div class="section-head center reveal">
       <p class="eyebrow">How Our Counseling Services Work</p>
-      <h2 id="howItWorksTitle">A Proven Three-Stage Process Rooted in Faith &amp; Care</h2>
+      <h2 id="howItWorksTitle">A Proven Three-Stage Process Rooted in Faith & Care</h2>
       <p class="lead">We are a religious organization and espouse the entire tenets of the Christian faith. The Bible has the final say.</p>
     </div>
 
@@ -50,7 +50,7 @@ $err = $f['errors'] ?? [];
             <i class="bi bi-shield-fill-check" aria-hidden="true"></i>
           </div>
           <span class="badge-hmi mb-2">Stage 03</span>
-          <h3 class="h5 mb-2">Follow-up &amp; Support</h3>
+          <h3 class="h5 mb-2">Follow-up & Support</h3>
           <p class="text-muted mb-0">Receive ongoing spiritual support, practical homework, and resources to maintain your relationship's lifelong growth.</p>
         </div>
       </div>
@@ -69,7 +69,7 @@ $err = $f['errors'] ?? [];
           <img src="<?= h(asset('img/live/img-16.jpg')) ?>" alt="HMI Marriage Counselor" class="img-fluid rounded-4 shadow" loading="lazy">
           <figcaption class="photo-badge">
             <span class="n"><i class="bi bi-shield-check"></i></span>
-            <span class="l">Confidential &amp; Vertical</span>
+            <span class="l">Confidential & Vertical</span>
           </figcaption>
         </figure>
       </div>
@@ -117,7 +117,7 @@ $err = $f['errors'] ?? [];
             <span class="badge bg-gold text-forest-950 fw-bold px-3 py-1 rounded-pill small">Consultation Fee</span>
             <span class="fs-4 fw-bold text-gold">₦12,500</span>
           </div>
-          <h3 class="h5 text-white mb-2">Appointment &amp; Consultation Fee</h3>
+          <h3 class="h5 text-white mb-2">Appointment & Consultation Fee</h3>
           <p class="small text-white-50 mb-3">
             This Appointment/Consultation Form fee is <strong>₦12,500</strong>, payable in favour of <strong>Healing My-Marriage Int’l</strong>. This payment is what completes your registration before appointment will be secured.
           </p>
@@ -146,7 +146,7 @@ $err = $f['errors'] ?? [];
         <div class="card border-0 rounded-4 shadow-sm p-4 bg-white">
           <div class="d-flex align-items-center gap-2 mb-3">
             <i class="bi bi-file-earmark-check-fill text-gold fs-4"></i>
-            <h3 class="h5 mb-0" style="font-family:var(--font-display);color:var(--forest-900);">Consultation Guidelines &amp; Rules</h3>
+            <h3 class="h5 mb-0" style="font-family:var(--font-display);color:var(--forest-900);">Consultation Guidelines & Rules</h3>
           </div>
           <p class="small text-muted mb-4">Please review our foundational standards before booking:</p>
 
@@ -157,7 +157,7 @@ $err = $f['errors'] ?? [];
             </li>
             <li class="d-flex gap-2">
               <span class="badge bg-forest-subtle text-forest rounded-circle p-2 flex-shrink-0" style="width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:700">2</span>
-              <div><strong>Counsel &amp; Suggestive Actions:</strong> We counsel and proffer suggestive course of actions based on what the counselee tells us, the condition in which they came with, by our professional experience and the leading of the Holy Spirit. We are in no capacity to coerce information and cannot be held by Law privy to secrets, materials/properties or classified information. We are not liable to any action taking by the counselee; whether emanating from misinterpretations of our advice or otherwise.</div>
+              <div><strong>Counsel & Suggestive Actions:</strong> We counsel and proffer suggestive course of actions based on what the counselee tells us, the condition in which they came with, by our professional experience and the leading of the Holy Spirit. We are in no capacity to coerce information and cannot be held by Law privy to secrets, materials/properties or classified information. We are not liable to any action taking by the counselee; whether emanating from misinterpretations of our advice or otherwise.</div>
             </li>
             <li class="d-flex gap-2">
               <span class="badge bg-forest-subtle text-forest rounded-circle p-2 flex-shrink-0" style="width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:700">3</span>

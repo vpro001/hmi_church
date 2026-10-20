@@ -58,7 +58,7 @@ require __DIR__ . '/includes/page-hero.php';
           <span class="corner br" aria-hidden="true"></span>
           <figcaption class="years">
             <span class="n">Rev. Ogboo Akujuobi, PhD</span>
-            <span class="l">Serving Overseer &amp; Lead Counselor</span>
+            <span class="l">Serving Overseer & Lead Counselor</span>
           </figcaption>
         </figure>
       </div>
@@ -70,7 +70,7 @@ require __DIR__ . '/includes/page-hero.php';
         </blockquote>
         <div class="founder-attribution">
           <p class="founder-name fw-bold mb-0 text-forest fs-5">Rev. Ogboo Akujuobi, PhD</p>
-          <p class="founder-role text-muted small">Founder &amp; Serving Overseer &middot; Author of <em>The Understanding of Marriage</em></p>
+          <p class="founder-role text-muted small">Founder & Serving Overseer &middot; Author of <em>The Understanding of Marriage</em></p>
         </div>
         <div class="mt-4 d-flex flex-wrap gap-3">
           <a class="btn btn-hmi-green" href="<?= h(url('shop.php')) ?>"><i class="bi bi-book-half me-1"></i> Read Founder's Books</a>
@@ -85,7 +85,7 @@ require __DIR__ . '/includes/page-hero.php';
 <section class="section" aria-labelledby="visionMissionTitle">
   <div class="container">
     <div class="section-head center reveal">
-      <p class="eyebrow">Vision &amp; Mission</p>
+      <p class="eyebrow">Vision & Mission</p>
       <h2 id="visionMissionTitle">Divine Mandate for Marriages and Families</h2>
       <p class="lead">To see Marriages/Families blossom, producing Godly, happy and fulfilled homes.</p>
     </div>
@@ -132,7 +132,7 @@ require __DIR__ . '/includes/page-hero.php';
   <div class="container">
     <div class="section-head center reveal">
       <p class="eyebrow">Our Scope</p>
-      <h2 id="scopeTitle">Areas of Ministry Operation &amp; Outreach</h2>
+      <h2 id="scopeTitle">Areas of Ministry Operation & Outreach</h2>
       <p class="lead">Where Healing My-Marriage International serves churches, couples, leaders and communities.</p>
     </div>
     <div class="row g-4">
@@ -153,7 +153,7 @@ require __DIR__ . '/includes/page-hero.php';
       <div class="col-md-4 col-sm-6 reveal">
         <div class="hmi-card h-100 p-4 text-center border-0 shadow-sm">
           <div class="icon-chip red mx-auto mb-3"><i class="bi bi-building"></i></div>
-          <h3 class="h5 mb-2">Church &amp; Group Seminars</h3>
+          <h3 class="h5 mb-2">Church & Group Seminars</h3>
           <p class="small text-muted mb-0">Transformational seminars and couples retreats for denominational and independent congregations.</p>
         </div>
       </div>
@@ -167,7 +167,7 @@ require __DIR__ . '/includes/page-hero.php';
       <div class="col-md-4 col-sm-6 reveal">
         <div class="hmi-card h-100 p-4 text-center border-0 shadow-sm">
           <div class="icon-chip mx-auto mb-3"><i class="bi bi-calendar-heart"></i></div>
-          <h3 class="h5 mb-2">Wedding Planning &amp; Officiating</h3>
+          <h3 class="h5 mb-2">Wedding Planning & Officiating</h3>
           <p class="small text-muted mb-0">Assisting engaged believers with Christ-centered wedding preparation and sacred marital vows.</p>
         </div>
       </div>
@@ -183,7 +183,7 @@ require __DIR__ . '/includes/page-hero.php';
           <div class="d-flex align-items-center justify-content-center gap-3 flex-wrap">
             <div class="icon-chip red mb-0"><i class="bi bi-person-heart"></i></div>
             <div class="text-start">
-              <h3 class="h5 mb-1 text-forest-950">Equipping Child Caregivers &amp; Children Department Teachers</h3>
+              <h3 class="h5 mb-1 text-forest-950">Equipping Child Caregivers & Children Department Teachers</h3>
               <p class="small text-muted mb-0">Empowering teachers and caregivers with biblically sound psychological and spiritual parenting models.</p>
             </div>
             <a class="btn btn-hmi-green ms-auto" href="<?= h(url('contact.php')) ?>">Invite HMI to Your Church</a>
@@ -224,7 +224,7 @@ require __DIR__ . '/includes/page-hero.php';
       <article class="diy-item reveal">
         <span class="diy-num" aria-hidden="true">3</span>
         <div>
-          <span class="diy-tag">For Divorced, Single Parents, Widows &amp; Widowers</span>
+          <span class="diy-tag">For Divorced, Single Parents, Widows & Widowers</span>
           <h3 class="h4">Single But Strong</h3>
           <p>This program provides support to single parents, divorced individuals, and young widows/widowers. It offers guidance on living a purposeful, dignified life and prepares those who wish to remarry.</p>
         </div>
@@ -233,7 +233,7 @@ require __DIR__ . '/includes/page-hero.php';
       <article class="diy-item reveal">
         <span class="diy-num" aria-hidden="true">4</span>
         <div>
-          <span class="diy-tag">Parenting Skills &amp; Childcare</span>
+          <span class="diy-tag">Parenting Skills & Childcare</span>
           <h3 class="h4">Logics of Parenting</h3>
           <p>This course equips parents and caregivers with biblical parenting skills, helping them raise children with strong moral and spiritual foundations.</p>
         </div>
@@ -242,7 +242,7 @@ require __DIR__ . '/includes/page-hero.php';
       <article class="diy-item reveal">
         <span class="diy-num" aria-hidden="true">5</span>
         <div>
-          <span class="diy-tag">For Ministers, Workers &amp; Community Leaders</span>
+          <span class="diy-tag">For Ministers, Workers & Community Leaders</span>
           <h3 class="h4">Marriage Leadership</h3>
           <p>This class is tailored to community leaders and ministers, helping them develop the skills needed to counsel and lead others in marriage and family matters.</p>
         </div>
@@ -257,7 +257,7 @@ require __DIR__ . '/includes/page-hero.php';
     <div class="row g-5 align-items-center">
       <div class="col-lg-6 reveal">
         <p class="eyebrow">Our Message</p>
-        <h2 id="messageTitle">A Happy and Functional Marriage is the Foundation of Church &amp; Society</h2>
+        <h2 id="messageTitle">A Happy and Functional Marriage is the Foundation of Church & Society</h2>
         <div class="prose">
           <p class="lead text-forest-900 fw-semibold">
             We believe that a happy and functional marriage is the foundation of a happy and functional church and society.
@@ -291,7 +291,7 @@ require __DIR__ . '/includes/page-hero.php';
       <p class="eyebrow eyebrow-light">Our Ernest Appeal</p>
       <h2 id="appealTitle" class="text-white">God Wants to Raise Kingdom Managers and Administrators</h2>
       <p class="lead text-white-50">
-        Marriage is not just for the individual’s enjoyments. God has derivative interest in our marriage. <strong>Malachi 2:15; Genesis 1:28</strong>. As itinerant missionaries, we wish to appeal to you &mdash; ministers, leaders of communities, NGOs and institutions &mdash; to partner with us. Consider these:
+        Marriage is not just for the individual’s enjoyments. God has derivative interest in our marriage. <b>Malachi 2:15; Genesis 1:28</b>. As itinerant missionaries, we wish to appeal to you ministers, leaders of communities, NGOs and institutions to partner with us. Consider these:
       </p>
       
       <ul class="appeal-list mt-4 mb-4">

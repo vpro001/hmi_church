@@ -136,6 +136,63 @@ function get_recent_posts(int $limit = 3, int $excludeId = 0): array
     return Database::fetchAll($sql, $params);
 }
 
+function get_popular_posts(int $limit = 4, int $excludeId = 0): array
+{
+    $sql = "SELECT * FROM posts WHERE status = 'published' AND (published_at IS NULL OR published_at <= NOW())";
+    $params = [];
+    if ($excludeId) {
+        $sql .= " AND id != ?";
+        $params[] = $excludeId;
+    }
+    $sql .= " ORDER BY view_count DESC, published_at DESC LIMIT ?";
+    $params[] = $limit;
+    return Database::fetchAll($sql, $params);
+}
+
+function get_post_categories(): array
+{
+    $sql = "SELECT category, COUNT(*) as count 
+            FROM posts 
+            WHERE status = 'published' AND (published_at IS NULL OR published_at <= NOW()) AND category != ''
+            GROUP BY category 
+            ORDER BY count DESC, category ASC";
+    return Database::fetchAll($sql);
+}
+
+function get_adjacent_posts(int $currentId): array
+{
+    $current = Database::fetchOne("SELECT id, published_at FROM posts WHERE id = ?", [$currentId]);
+    if (!$current) {
+        return ['prev' => null, 'next' => null];
+    }
+    $currentDate = $current['published_at'];
+    
+    $prev = Database::fetchOne(
+        "SELECT id, slug, title, category, featured_image FROM posts 
+         WHERE status = 'published' AND (published_at IS NULL OR published_at <= NOW())
+           AND (published_at < ? OR (published_at = ? AND id < ?))
+         ORDER BY published_at DESC, id DESC LIMIT 1",
+        [$currentDate, $currentDate, $currentId]
+    );
+
+    $next = Database::fetchOne(
+        "SELECT id, slug, title, category, featured_image FROM posts 
+         WHERE status = 'published' AND (published_at IS NULL OR published_at <= NOW())
+           AND (published_at > ? OR (published_at = ? AND id > ?))
+         ORDER BY published_at ASC, id ASC LIMIT 1",
+        [$currentDate, $currentDate, $currentId]
+    );
+
+    return ['prev' => $prev ?: null, 'next' => $next ?: null];
+}
+
+function get_post_read_time(string $content, int $wpm = 180): int
+{
+    $clean = strip_tags($content);
+    $words = str_word_count($clean);
+    return max(1, (int)ceil($words / $wpm));
+}
+
 function get_events(bool $upcomingOnly = false): array
 {
     $sql = "SELECT * FROM events WHERE status = 'published'";
