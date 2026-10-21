@@ -170,7 +170,7 @@ $ytDefault = site_setting('youtube_url', 'https://youtube.com/@healingmymarriage
             <div class="live-control-card is-live">
                 <div class="live-header">
                     <div class="d-flex align-items-center gap-3">
-                        <span class="badge bg-white text-danger fw-bold px-3 py-2 rounded-pill shadow-sm">
+                        <span class="badge bg-white text-danger fw-bold px-3 py-2 shadow-sm">
                             <span class="live-dot-pulse me-1"></span> ON AIR &mdash; LIVE NOW
                         </span>
                         <span class="platform-pill text-white">
@@ -219,7 +219,7 @@ $ytDefault = site_setting('youtube_url', 'https://youtube.com/@healingmymarriage
             <div class="live-control-card is-scheduled">
                 <div class="live-header">
                     <div class="d-flex align-items-center gap-3">
-                        <span class="badge bg-dark text-warning fw-bold px-3 py-2 rounded-pill">
+                        <span class="badge bg-dark text-warning fw-bold px-3 py-2">
                             <i class="bi bi-calendar-event me-1"></i> UPCOMING SCHEDULED BROADCAST
                         </span>
                         <span class="platform-pill text-dark border border-dark">
@@ -256,7 +256,7 @@ $ytDefault = site_setting('youtube_url', 'https://youtube.com/@healingmymarriage
             <div class="live-control-card is-offline">
                 <div class="live-header">
                     <div class="d-flex align-items-center gap-3">
-                        <span class="badge bg-secondary text-white px-3 py-2 rounded-pill">
+                        <span class="badge bg-secondary text-white px-3 py-2">
                             <i class="bi bi-circle-fill me-1" style="font-size:0.6rem;"></i> STANDBY / OFFLINE
                         </span>
                         <span class="text-white-50 small">No stream is currently broadcasting</span>

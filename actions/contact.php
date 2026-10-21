@@ -6,14 +6,16 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 $back = url('contact.php');
+$ref = $_SERVER['HTTP_REFERER'] ?? '';
+$anchor = (str_contains($ref, 'community') ? '#join' : '#message');
 
 if (!csrf_valid()) {
     flash('danger', 'Your session expired. Please try again.');
-    redirect_back($back, '#message');
+    redirect_back($back, $anchor);
 }
 if (too_fast_or_spam()) {
     flash('danger', 'That was a little too quick. Please wait a few seconds and try again.');
-    redirect_back($back, '#message');
+    redirect_back($back, $anchor);
 }
 
 $data = [
@@ -28,11 +30,17 @@ $data = [
 $errors = [];
 if (mb_strlen($data['name']) < 2) $errors['name'] = 'Please enter your name.';
 if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) $errors['email'] = 'Please enter a valid email address.';
-if (mb_strlen($data['message']) < 5) $errors['message'] = 'Please write a short message.';
+
+$isPartner = ($data['type'] === 'Partnership or invitation');
+if ($isPartner && $data['message'] === '') {
+    $data['message'] = 'Partnership / Stakeholder interest: ' . ($data['subject'] ?: 'Community Partner');
+} elseif (mb_strlen($data['message']) < 5) {
+    $errors['message'] = 'Please write a short message.';
+}
 
 if ($errors) {
     flash('danger', 'Please check the highlighted fields and try again.', $data, $errors);
-    redirect_back($back, '#message');
+    redirect_back($back, $anchor);
 }
 
 $_SESSION['last_submit'] = time();
@@ -48,4 +56,4 @@ if ($saved) {
 } else {
     flash('danger', 'We could not save your message just now. Please call ' . SITE['phones'][0] . ' instead.', $data);
 }
-redirect_back($back, '');
+redirect_back($back, $anchor);

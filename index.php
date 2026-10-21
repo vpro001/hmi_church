@@ -490,9 +490,16 @@ $products = get_products();
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 section-head mb-4 reveal" style="max-width:none">
       <div>
         <p class="eyebrow">Gather with us</p>
-        <h2 id="evTitle" class="mb-0">Check out our Previous and Upcoming Events</h2>
+        <h2 id="evTitle" class="mb-0">Upcoming Events & Gatherings</h2>
       </div>
-      <a class="link-arrow" href="<?= h(url('events.php')) ?>">All events</a>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <a class="btn btn-sm btn-outline-forest rounded-pill" href="<?= h(url('events.php?view=past')) ?>" title="View previous events and recaps">
+          <i class="bi bi-clock-history me-1"></i> Past Events
+        </a>
+        <a class="btn btn-sm btn-hmi-green rounded-pill" href="<?= h(url('events.php')) ?>">
+          Upcoming Events <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+      </div>
     </div>
     <?php if ($events): ?>
       <?php $colClass = count($events) === 1 ? 'col-lg-8 col-md-10 mx-auto' : (count($events) === 2 ? 'col-md-6' : 'col-lg-4 col-md-6'); ?>
@@ -602,6 +609,11 @@ $products = get_products();
 
           </div>
         <?php endforeach; ?>
+      </div>
+      <div class="text-center mt-4 pt-2">
+        <a class="link-arrow small text-muted text-decoration-none" href="<?= h(url('events.php?view=past')) ?>">
+          Looking for recaps of previous gatherings? Browse Past Events &rarr;
+        </a>
       </div>
     <?php else: ?>
       <div class="empty-state reveal">

@@ -24,9 +24,11 @@ $page_desc  = !empty($event['summary']) ? $event['summary'] : (!empty($event['de
 $page_path  = 'event.php?slug=' . $event['slug'];
 require __DIR__ . '/includes/header.php';
 
+$isEventPast = strtotime($event['start_datetime']) <= time();
+
 $hero_title = $event['title'];
 $hero_crumb = $event['title'];
-$hero_sub   = (!empty($event['category']) ? $event['category'] . '  |  ' : '') . fmt_date($event['start_datetime'], 'l, j F Y');
+$hero_sub   = (!empty($event['category']) ? $event['category'] . '  |  ' : '') . fmt_date($event['start_datetime'], 'l, j F Y') . ($isEventPast ? ' &mdash; <span class="badge bg-secondary">Concluded</span>' : '');
 require __DIR__ . '/includes/page-hero.php';
 
 $otherEvents = Database::fetchAll(
@@ -45,8 +47,13 @@ $fullUrl = url('event.php?slug=' . $event['slug']);
 
 <section class="section pt-0">
   <div class="container">
-    <div class="mb-4">
-      <a class="link-arrow text-decoration-none" href="<?= h(url('events.php')) ?>">Back to all events</a>
+    <div class="mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <a class="link-arrow text-decoration-none" href="<?= h(url($isEventPast ? 'events.php?view=past' : 'events.php')) ?>">
+        &larr; <?= $isEventPast ? 'Back to past events' : 'Back to all upcoming events' ?>
+      </a>
+      <a class="btn btn-sm btn-outline-forest rounded-pill" href="<?= h(url('events.php')) ?>">
+        <i class="bi bi-calendar3 me-1"></i> Upcoming Events
+      </a>
     </div>
 
     <div class="row g-5">
@@ -224,14 +231,23 @@ $fullUrl = url('event.php?slug=' . $event['slug']);
               <?php endif; ?>
             </ul>
 
-            <!-- Registration Button -->
-            <?php if (!empty($event['registration_link'])): ?>
-              <a class="btn btn-hmi-red btn-lg w-100 text-center mb-2" href="<?= h($event['registration_link']) ?>" target="_blank" rel="noopener">
-                Register Now
-              </a>
+            <!-- Registration / Concluded Status Button -->
+            <?php if (!$isEventPast): ?>
+              <?php if (!empty($event['registration_link'])): ?>
+                <a class="btn btn-hmi-red btn-lg w-100 text-center mb-2" href="<?= h($event['registration_link']) ?>" target="_blank" rel="noopener">
+                  Register Now
+                </a>
+              <?php else: ?>
+                <a class="btn btn-hmi-red btn-lg w-100 text-center mb-2" href="<?= h(url('contact.php?subject=' . rawurlencode('Registration: ' . $event['title']))) ?>#message">
+                  Register Attendance
+                </a>
+              <?php endif; ?>
             <?php else: ?>
-              <a class="btn btn-hmi-red btn-lg w-100 text-center mb-2" href="<?= h(url('contact.php?subject=' . rawurlencode('Registration: ' . $event['title']))) ?>#message">
-                Register Attendance
+              <div class="alert alert-secondary text-center py-2 mb-2 rounded-3 small">
+                <i class="bi bi-calendar-check text-muted me-1"></i> This event has concluded
+              </div>
+              <a class="btn btn-outline-forest w-100 text-center mb-2" href="<?= h(url('events.php')) ?>">
+                <i class="bi bi-calendar-event me-1"></i> View Upcoming Events
               </a>
             <?php endif; ?>
             

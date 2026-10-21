@@ -40,8 +40,28 @@
         e.stopPropagation();
         var firstBad = form.querySelector(':invalid');
         if (firstBad) firstBad.focus();
+        form.classList.add('was-validated');
+        return;
       }
       form.classList.add('was-validated');
+
+      // Prevent duplicate rapid submissions
+      if (form.getAttribute('data-submitting') === '1') {
+        e.preventDefault();
+        return;
+      }
+      form.setAttribute('data-submitting', '1');
+      var submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        var originalText = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Submitting...';
+        setTimeout(function () {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalText;
+          form.removeAttribute('data-submitting');
+        }, 8000);
+      }
     });
   });
 
@@ -110,6 +130,90 @@
     }
     tick(); setInterval(tick, 60000);
   });
+
+  /* ---------- Events: Toggle Upcoming vs Past ---------- */
+  (function () {
+    var triggers = [].slice.call(document.querySelectorAll('.event-tab-trigger, [data-switch-to]'));
+    var upcomingView = document.getElementById('upcomingView');
+    var pastView = document.getElementById('pastView');
+    var heading = document.getElementById('eventsHeading');
+    var eyebrow = document.getElementById('eventsEyebrow');
+    if (!upcomingView || !pastView) return;
+
+    function setView(view, updateUrl, shouldScroll) {
+      var isPast = (view === 'past');
+
+      if (isPast) {
+        upcomingView.classList.add('d-none');
+        pastView.classList.remove('d-none');
+        if (heading) heading.textContent = 'Past Events & Previous Gatherings';
+        if (eyebrow) eyebrow.textContent = 'Ministry Archive';
+      } else {
+        pastView.classList.add('d-none');
+        upcomingView.classList.remove('d-none');
+        if (heading) heading.textContent = 'Upcoming Events & Gatherings';
+        if (eyebrow) eyebrow.textContent = 'Gather with us';
+      }
+
+      // Update trigger styles
+      var tabTriggers = [].slice.call(document.querySelectorAll('.event-tab-trigger'));
+      tabTriggers.forEach(function (btn) {
+        var btnView = btn.getAttribute('data-view');
+        var isActive = (btnView === (isPast ? 'past' : 'upcoming'));
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        var badge = btn.querySelector('.badge');
+        if (badge) {
+          if (isActive) {
+            badge.className = 'badge rounded-pill ms-1 bg-forest text-white';
+          } else {
+            badge.className = 'badge rounded-pill ms-1 bg-white text-forest border';
+          }
+        }
+      });
+
+      if (updateUrl && window.history && window.history.pushState) {
+        var newUrl = window.location.pathname + (isPast ? '?view=past' : '');
+        window.history.pushState({ view: view }, '', newUrl);
+      }
+
+      if (shouldScroll) {
+        var filterBar = document.querySelector('.events-filter-bar') || heading;
+        if (filterBar) {
+          filterBar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    triggers.forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        var targetView = el.getAttribute('data-view') || el.getAttribute('data-switch-to');
+        if (targetView) {
+          e.preventDefault();
+          var needsScroll = el.hasAttribute('data-switch-to');
+          setView(targetView, true, needsScroll);
+        }
+      });
+    });
+
+    // Check URL parameters or hash on initial load
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('view') === 'past' || window.location.hash === '#past-events' || window.location.hash === '#past') {
+      setView('past', false, false);
+    } else if (params.get('view') === 'upcoming') {
+      setView('upcoming', false, false);
+    }
+
+    // Handle browser back/forward buttons
+    window.addEventListener('popstate', function () {
+      var p = new URLSearchParams(window.location.search);
+      if (p.get('view') === 'past') {
+        setView('past', false, false);
+      } else {
+        setView('upcoming', false, false);
+      }
+    });
+  })();
 
   /* ---------- Auto-dismiss flash ---------- */
   var flash = document.getElementById('flash');

@@ -204,6 +204,12 @@ function get_events(bool $upcomingOnly = false): array
     return Database::fetchAll($sql, $params);
 }
 
+function get_past_events(): array
+{
+    $sql = "SELECT * FROM events WHERE (status = 'published' AND start_datetime <= NOW()) OR status = 'completed' ORDER BY start_datetime DESC";
+    return Database::fetchAll($sql);
+}
+
 function get_upcoming_events(int $limit = 3): array
 {
     return Database::fetchAll(
@@ -368,8 +374,10 @@ function csrf_token(): string
 function csrf_field(): string
 {
     return '<input type="hidden" name="csrf" value="' . h(csrf_token()) . '">'
-         . '<div class="hp-field" aria-hidden="true" style="position: absolute; left: -9999px; height: 0; overflow: hidden;"><label for="website_url">Leave this empty</label>'
-         . '<input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off"></div>';
+         . '<div class="hp-field" aria-hidden="true" style="display:none!important;position:absolute!important;left:-9999px!important;width:0!important;height:0!important;opacity:0!important;overflow:hidden!important;pointer-events:none!important;">'
+         . '<label for="hmi_security_check" style="display:none!important;">Leave this field empty</label>'
+         . '<input type="text" id="hmi_security_check" name="hmi_security_check" value="" tabindex="-1" autocomplete="new-password" style="display:none!important;">'
+         . '</div>';
 }
 
 function csrf_valid(): bool
@@ -392,11 +400,11 @@ function clean_line(?string $v, int $max = 150): string
 
 function too_fast_or_spam(): bool
 {
-    if (!empty($_POST['website_url'])) {
+    if (!empty($_POST['hmi_security_check'])) {
         return true;
     }
     $last = $_SESSION['last_submit'] ?? 0;
-    return (time() - $last) < 8;
+    return $last > 0 && (time() - $last) < 4;
 }
 
 function flash(string $type, string $message, array $old = [], array $errors = []): void

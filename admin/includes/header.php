@@ -13,6 +13,14 @@ $currentPage = $currentPage ?? '';
 $settings = get_public_settings();
 
 $siteName = $settings['site_short_name'] ?? 'Healing My-Marriage';
+
+// Real-time counts for admin navigation circular indicators
+$adminCounts = [
+    'products'          => (int)(Database::fetchOne("SELECT COUNT(*) as c FROM products WHERE is_active = 1")['c'] ?? 0),
+    'pendingOrders'     => (int)(Database::fetchOne("SELECT COUNT(*) as c FROM orders WHERE status = 'pending'")['c'] ?? 0),
+    'unreadSubmissions' => (int)(Database::fetchOne("SELECT COUNT(*) as c FROM submissions WHERE is_read = 0")['c'] ?? 0),
+    'isLive'            => is_currently_live(),
+];
 ?>
 <!doctype html>
 <html lang="en">
@@ -54,13 +62,13 @@ $siteName = $settings['site_short_name'] ?? 'Healing My-Marriage';
                 <li class="nav-item">
                     <a class="nav-link <?= $currentPage === 'products' ? 'active' : '' ?>" href="<?= h(url('admin/products.php')) ?>">
                         <i class="bi bi-book"></i> <span>Products</span>
-                        <span class="badge bg-success ms-auto" id="productCount">0</span>
+                        <span class="badge bg-success ms-auto admin-indicator<?= $adminCounts['products'] >= 10 ? ' wide-badge' : '' ?><?= $adminCounts['products'] === 0 ? ' is-zero' : '' ?>" id="productCount" title="<?= $adminCounts['products'] ?> Active Products"><?= $adminCounts['products'] ?></span>
                     </a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link <?= $currentPage === 'orders' ? 'active' : '' ?>" href="<?= h(url('admin/orders.php')) ?>">
                         <i class="bi bi-cart-check"></i> <span>Orders</span>
-                        <span class="badge bg-warning ms-auto" id="pendingOrders">0</span>
+                        <span class="badge bg-warning text-dark ms-auto admin-indicator<?= $adminCounts['pendingOrders'] >= 10 ? ' wide-badge' : '' ?><?= $adminCounts['pendingOrders'] === 0 ? ' is-zero' : '' ?>" id="pendingOrders" title="<?= $adminCounts['pendingOrders'] ?> Pending Orders"><?= $adminCounts['pendingOrders'] ?></span>
                     </a>
                 </li>
                 <li class="nav-item">
@@ -73,7 +81,7 @@ $siteName = $settings['site_short_name'] ?? 'Healing My-Marriage';
                 <li class="nav-item">
                     <a class="nav-link <?= $currentPage === 'submissions' ? 'active' : '' ?>" href="<?= h(url('admin/submissions.php')) ?>">
                         <i class="bi bi-envelope"></i> <span>Submissions</span>
-                        <span class="badge bg-danger ms-auto" id="unreadSubmissions">0</span>
+                        <span class="badge bg-danger ms-auto admin-indicator<?= $adminCounts['unreadSubmissions'] >= 10 ? ' wide-badge' : '' ?><?= $adminCounts['unreadSubmissions'] === 0 ? ' is-zero' : '' ?>" id="unreadSubmissions" title="<?= $adminCounts['unreadSubmissions'] ?> Unread Submissions"><?= $adminCounts['unreadSubmissions'] ?></span>
                     </a>
                 </li>
                 <li class="nav-item">
@@ -89,9 +97,9 @@ $siteName = $settings['site_short_name'] ?? 'Healing My-Marriage';
                 <li class="nav-item">
                     <a class="nav-link <?= $currentPage === 'livestreams' ? 'active' : '' ?>" href="<?= h(url('admin/livestreams.php')) ?>">
                         <i class="bi bi-broadcast"></i> <span>Live Streams</span>
-                        <?php if (is_currently_live()): ?>
-                            <span class="badge bg-danger ms-auto px-2 py-1 pulse-live" style="font-size: 0.65rem;">LIVE</span>
-                        <?php endif; ?>
+                        <span class="admin-indicator-live ms-auto<?= $adminCounts['isLive'] ? ' is-live' : ' d-none' ?>" id="liveStreamIndicator" title="<?= $adminCounts['isLive'] ? 'Broadcasting Live Now' : 'Offline' ?>">
+                            <span class="live-dot-pulse"></span>
+                        </span>
                     </a>
                 </li>
                 <!-- <li class="nav-item">

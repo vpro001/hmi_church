@@ -67,7 +67,7 @@ $today = fmt_date(date('Y-m-d'), 'l, F j');
 <div class="card border-danger border-2 shadow-sm rounded-4 mb-4 overflow-hidden">
     <div class="card-body p-3 bg-danger bg-opacity-10 d-flex justify-content-between align-items-center flex-wrap gap-2">
         <div class="d-flex align-items-center gap-3">
-            <span class="badge bg-danger pulse-live py-2 px-3 rounded-pill fw-bold">
+            <span class="badge bg-danger pulse-live py-2 px-3 fw-bold">
                 <span class="live-dot-pulse me-1"></span> LIVE ON AIR
             </span>
             <div>

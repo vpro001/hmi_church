@@ -25,7 +25,7 @@ $err = $f['errors'] ?? [];
         </div>
         <div class="d-flex flex-wrap gap-3 mt-4">
           <a class="btn btn-hmi-red btn-lg" href="#join"><i class="bi bi-people-fill me-1"></i> Become a Partner</a>
-          <a class="btn btn-outline-forest btn-lg" href="#giving"><i class="bi bi-bank2 me-1"></i> Giving Details</a>
+          <a class="btn btn-outline-forest btn-lg lh-lg" href="#giving"><i class="bi bi-bank2 me-1"></i> Giving Details</a>
         </div>
       </div>
       <div class="col-lg-6 reveal">
@@ -216,7 +216,8 @@ $err = $f['errors'] ?? [];
               </div>
               <div class="col-md-6">
                 <label class="form-label" for="part_phone">Phone / WhatsApp <span class="text-danger">*</span></label>
-                <input class="form-control" id="part_phone" name="phone" type="tel" required maxlength="30" autocomplete="tel" value="<?= old($f, 'phone') ?>">
+                <input class="form-control<?= isset($err['phone']) ? ' is-invalid' : '' ?>" id="part_phone" name="phone" type="tel" required maxlength="30" autocomplete="tel" value="<?= old($f, 'phone') ?>">
+                <?php if (isset($err['phone'])): ?><div class="invalid-feedback d-block"><?= h($err['phone']) ?></div><?php endif; ?>
               </div>
               <div class="col-12">
                 <label class="form-label" for="part_email">Email Address <span class="text-danger">*</span></label>
@@ -226,15 +227,16 @@ $err = $f['errors'] ?? [];
               <div class="col-12">
                 <label class="form-label" for="part_category">I wish to join as</label>
                 <select class="form-select" id="part_category" name="subject">
-                  <option value="HMI & I Vision Partner">HMI & I (Vision Partner &mdash; Financial / Resource Support)</option>
-                  <option value="Stakeholder Volunteer">Stakeholder (Workers Committee &mdash; Events & Logistics)</option>
-                  <option value="Both Partner and Stakeholder">Both Partner and Stakeholder</option>
-                  <option value="General Community Inquiry">General Community Inquiry</option>
+                  <option value="HMI & I Vision Partner"<?= old($f, 'subject') === 'HMI & I Vision Partner' ? ' selected' : '' ?>>HMI & I (Vision Partner &mdash; Financial / Resource Support)</option>
+                  <option value="Stakeholder Volunteer"<?= old($f, 'subject') === 'Stakeholder Volunteer' ? ' selected' : '' ?>>Stakeholder (Workers Committee &mdash; Events & Logistics)</option>
+                  <option value="Both Partner and Stakeholder"<?= old($f, 'subject') === 'Both Partner and Stakeholder' ? ' selected' : '' ?>>Both Partner and Stakeholder</option>
+                  <option value="General Community Inquiry"<?= old($f, 'subject') === 'General Community Inquiry' ? ' selected' : '' ?>>General Community Inquiry</option>
                 </select>
               </div>
               <div class="col-12">
                 <label class="form-label" for="part_msg">Tell us a little about yourself or your church/organization</label>
-                <textarea class="form-control" id="part_msg" name="message" rows="4" maxlength="1500" placeholder="How would you like to partner with Healing My-Marriage International?"><?= old($f, 'message') ?></textarea>
+                <textarea class="form-control<?= isset($err['message']) ? ' is-invalid' : '' ?>" id="part_msg" name="message" rows="4" maxlength="1500" placeholder="How would you like to partner with Healing My-Marriage International?"><?= old($f, 'message') ?></textarea>
+                <?php if (isset($err['message'])): ?><div class="invalid-feedback d-block"><?= h($err['message']) ?></div><?php endif; ?>
               </div>
               <div class="col-12">
                 <button class="btn btn-hmi-red btn-lg w-100" type="submit"><i class="bi bi-send-fill me-1"></i> Submit Partnership Request</button>

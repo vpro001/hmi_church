@@ -3,9 +3,16 @@
  * Admin stats API endpoint
  */
 
+require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../includes/db.php';
 
 header('Content-Type: application/json');
+
+if (!admin_check()) {
+    http_response_code(403);
+    echo json_encode(['error' => 'Unauthorized']);
+    exit;
+}
 
 try {
     $stats = [
