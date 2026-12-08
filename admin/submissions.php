@@ -61,6 +61,7 @@ $submissions = Database::fetchAll("
         <a href="<?= h(url('admin/submissions.php?type=contact')) ?>" class="btn btn-outline-primary <?= $typeFilter === 'contact' ? 'active' : '' ?>">Contact</a>
         <a href="<?= h(url('admin/submissions.php?type=counseling')) ?>" class="btn btn-outline-info <?= $typeFilter === 'counseling' ? 'active' : '' ?>">Counseling</a>
         <a href="<?= h(url('admin/submissions.php?type=newsletter')) ?>" class="btn btn-outline-success <?= $typeFilter === 'newsletter' ? 'active' : '' ?>">Newsletter</a>
+        <a href="<?= h(url('admin/submissions.php?type=donation')) ?>" class="btn btn-outline-danger <?= $typeFilter === 'donation' ? 'active' : '' ?>">Donations</a>
         <a href="<?= h(url('admin/submissions.php?type=order')) ?>" class="btn btn-outline-warning <?= $typeFilter === 'order' ? 'active' : '' ?>">Orders</a>
         <a href="<?= h(url('admin/submissions.php?status=unread')) ?>" class="btn btn-outline-danger <?= $statusFilter === 'unread' ? 'active' : '' ?>">Unread</a>
     </div>
@@ -139,7 +140,7 @@ $submissions = Database::fetchAll("
                 <tbody>
                     <?php foreach ($submissions as $s): ?>
                     <tr class="<?= !$s['is_read'] ? 'table-warning' : '' ?>">
-                        <td><span class="badge bg-<?= $s['type'] === 'contact' ? 'primary' : ($s['type'] === 'counseling' ? 'info' : ($s['type'] === 'newsletter' ? 'success' : 'warning')) ?>"><?= ucfirst($s['type']) ?></span></td>
+                        <td><span class="badge bg-<?= $s['type'] === 'contact' ? 'primary' : ($s['type'] === 'counseling' ? 'info' : ($s['type'] === 'newsletter' ? 'success' : ($s['type'] === 'donation' ? 'danger' : 'warning'))) ?>"><?= ucfirst($s['type']) ?></span></td>
                         <td><?= h($s['name']) ?></td>
                         <td><?= h($s['email']) ?></td>
                         <td><?= h($s['subject'] ?: mb_substr($s['message'], 0, 50) . '...') ?></td>

@@ -25,6 +25,7 @@ $data = [
     'topic'   => clean_line($_POST['topic'] ?? '', 60),
     'mode'    => clean_line($_POST['mode'] ?? '', 30),
     'message' => clean_text($_POST['message'] ?? '', 1500),
+    'metadata' => ['client_type' => clean_line($_POST['client_type'] ?? '', 20)],
 ];
 
 $errors = [];
@@ -42,7 +43,7 @@ $_SESSION['last_submit'] = time();
 $saved = save_submission('counseling', $data);
 send_notification(
     'New counseling request: ' . $data['name'],
-    "Name: {$data['name']}\nPartner: {$data['partner']}\nEmail: {$data['email']}\nPhone: {$data['phone']}\nSituation: {$data['status']}\nConcern: {$data['topic']}\nMeeting: {$data['mode']}\n\n{$data['message']}",
+    "Name: {$data['name']}\nPartner: {$data['partner']}\nEmail: {$data['email']}\nPhone: {$data['phone']}\nClient: {$data['metadata']['client_type']}\nSituation: {$data['status']}\nConcern: {$data['topic']}\nMeeting: {$data['mode']}\n\n{$data['message']}",
     $data['email']
 );
 

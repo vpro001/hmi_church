@@ -101,20 +101,48 @@ $schema = [
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button>
         </div>
         <div class="offcanvas-body align-items-lg-center">
-          <ul class="navbar-nav ms-lg-auto me-lg-3">
-            <?php foreach (NAV as $item): 
-              $isActive = ($page_key === $item['key']) || ($item['key'] === 'blog' && $page_key === 'resources');
-            ?>
-              <li class="nav-item">
-                <a class="nav-link<?= $isActive ? ' active' : '' ?>" href="<?= h(url($item['href'])) ?>"<?= $isActive ? ' aria-current="page"' : '' ?>>
-                  <?= h($item['label']) ?>
-                  <?php if ($item['key'] === 'live' && is_currently_live()): ?>
-                    <span class="live-dot-pulse ms-1" title="Broadcasting Live Now"></span>
-                  <?php endif; ?>
-                </a>
-              </li>
-            <?php endforeach; ?>
-          </ul>
+<?php
+$navGroups = [
+  ['label' => 'Home', 'items' => [['key'=>'home','label'=>'Home','href'=>'index.php']]],
+  ['label' => 'About', 'items' => [
+    ['key'=>'about','label'=>'About','href'=>'about.php'],
+    ['key'=>'programs','label'=>'Programs','href'=>'programs.php'],
+    ['key'=>'events','label'=>'Events','href'=>'events.php'],
+  ]],
+  ['label' => 'Community', 'items' => [
+    ['key'=>'community','label'=>'Community','href'=>'community.php'],
+    ['key'=>'counseling','label'=>'Counseling','href'=>'counseling.php'],
+  ]],
+  ['label' => 'Resources', 'items' => [
+    ['key'=>'blog','label'=>'Blog','href'=>'blog.php'],
+    ['key'=>'live','label'=>'Live','href'=>'live.php'],
+  ]],
+  ['label' => 'Shop', 'items' => [['key'=>'shop','label'=>'Shop','href'=>'shop.php']]],
+  ['label' => 'Donate', 'items' => [['key'=>'donate','label'=>'Donate','href'=>'donate.php']]],
+  ['label' => 'Contact', 'items' => [['key'=>'contact','label'=>'Contact','href'=>'contact.php']]],
+];
+?>
+<ul class="navbar-nav ms-lg-auto me-lg-3">
+<?php foreach ($navGroups as $g):
+  $items = $g['items'];
+  if (count($items) === 1) {
+    $item = $items[0];
+    $isActive = ($page_key === $item['key']);
+?>
+  <li class="nav-item">
+    <a class="nav-link<?= $isActive ? ' active' : '' ?>" href="<?= h(url($item['href'])) ?>"<?= $isActive ? ' aria-current="page"' : '' ?>><?= h($item['label']) ?></a>
+  </li>
+<?php } else { ?>
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><?= h($g['label']) ?></a>
+    <ul class="dropdown-menu">
+      <?php foreach ($items as $item): ?>
+        <li><a class="dropdown-item<?= $page_key === $item['key'] ? ' active' : '' ?>" href="<?= h(url($item['href'])) ?>"><?= h($item['label']) ?></a></li>
+      <?php endforeach; ?>
+    </ul>
+  </li>
+<?php } endforeach; ?>
+</ul>
           <form class="nav-search" role="search" action="<?= h(url('blog.php')) ?>" method="get">
             <label class="visually-hidden" for="navSearch">Search articles and events</label>
             <input id="navSearch" class="form-control" type="search" name="q" placeholder="Search">

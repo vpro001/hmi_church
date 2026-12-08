@@ -8,6 +8,10 @@ require __DIR__ . '/includes/header.php';
 $posts    = array_slice(get_posts(), 0, 5);
 $events   = array_slice(get_events(true), 0, 3);
 $products = get_products();
+
+// #09a95b
+// #01a7d8
+// #ec3237
 ?>
 
 <?php $liveBroadcast = get_current_live(); ?>
@@ -244,7 +248,7 @@ $products = get_products();
             <i class="bi bi-play-fill"></i>
           </a>
           <figcaption class="years">
-            <span class="n">5</span>
+            <span class="n">30+</span>
             <span class="l">Years of experience</span>
           </figcaption>
         </figure>

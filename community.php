@@ -209,6 +209,25 @@ $err = $f['errors'] ?? [];
             <input type="hidden" name="type" value="Partnership or invitation">
             
             <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label fw-semibold">I wish to join as <span class="text-danger">*</span></label>
+                <div class="d-flex gap-2 flex-wrap">
+                  <?php
+                  $cats = [
+                    ['val'=>'HMI & I Vision Partner','icon'=>'bi-heart-fill','label'=>'Vision Partner'],
+                    ['val'=>'Stakeholder Volunteer','icon'=>'bi-tools','label'=>'Stakeholder'],
+                    ['val'=>'Both Partner and Stakeholder','icon'=>'bi-people-fill','label'=>'Both'],
+                    ['val'=>'General Community Inquiry','icon'=>'bi-chat-dots','label'=>'General Inquiry'],
+                  ];
+                  foreach ($cats as $c): ?>
+                  <label class="card-select <?= old($f,'subject')===$c['val'] || (old($f,'subject')==='' && $c['val']==='HMI & I Vision Partner') ? 'active' : '' ?>" style="cursor:pointer;border:2px solid #dee2e6;border-radius:.5rem;padding:.75rem 1rem;flex:1;min-width:110px;text-align:center">
+                    <input type="radio" name="subject" value="<?= h($c['val']) ?>" class="d-none"<?= old($f,'subject')===$c['val'] || (old($f,'subject')==='' && $c['val']==='HMI & I Vision Partner') ? ' checked' : '' ?>>
+                    <i class="bi <?= $c['icon'] ?> fs-4 d-block mb-1"></i>
+                    <span class="small fw-semibold"><?= h($c['label']) ?></span>
+                  </label>
+                  <?php endforeach; ?>
+                </div>
+              </div>
               <div class="col-md-6">
                 <label class="form-label" for="part_name">Full Name <span class="text-danger">*</span></label>
                 <input class="form-control<?= isset($err['name']) ? ' is-invalid' : '' ?>" id="part_name" name="name" type="text" required maxlength="100" autocomplete="name" value="<?= old($f, 'name') ?>">
@@ -223,15 +242,6 @@ $err = $f['errors'] ?? [];
                 <label class="form-label" for="part_email">Email Address <span class="text-danger">*</span></label>
                 <input class="form-control<?= isset($err['email']) ? ' is-invalid' : '' ?>" id="part_email" name="email" type="email" required maxlength="150" autocomplete="email" value="<?= old($f, 'email') ?>">
                 <?php if (isset($err['email'])): ?><div class="invalid-feedback d-block"><?= h($err['email']) ?></div><?php endif; ?>
-              </div>
-              <div class="col-12">
-                <label class="form-label" for="part_category">I wish to join as</label>
-                <select class="form-select" id="part_category" name="subject">
-                  <option value="HMI & I Vision Partner"<?= old($f, 'subject') === 'HMI & I Vision Partner' ? ' selected' : '' ?>>HMI & I (Vision Partner &mdash; Financial / Resource Support)</option>
-                  <option value="Stakeholder Volunteer"<?= old($f, 'subject') === 'Stakeholder Volunteer' ? ' selected' : '' ?>>Stakeholder (Workers Committee &mdash; Events & Logistics)</option>
-                  <option value="Both Partner and Stakeholder"<?= old($f, 'subject') === 'Both Partner and Stakeholder' ? ' selected' : '' ?>>Both Partner and Stakeholder</option>
-                  <option value="General Community Inquiry"<?= old($f, 'subject') === 'General Community Inquiry' ? ' selected' : '' ?>>General Community Inquiry</option>
-                </select>
               </div>
               <div class="col-12">
                 <label class="form-label" for="part_msg">Tell us a little about yourself or your church/organization</label>
@@ -249,4 +259,13 @@ $err = $f['errors'] ?? [];
   </div>
 </section>
 
+<script>
+document.querySelectorAll('.card-select').forEach(function(l){
+  l.addEventListener('click',function(){
+    document.querySelectorAll('.card-select').forEach(function(x){x.classList.remove('active');x.style.borderColor='#dee2e6';});
+    l.classList.add('active');l.style.borderColor='var(--bs-primary,#0d6efd)';
+    l.querySelector('input').checked=true;
+  });
+});
+</script>
 <?php require __DIR__ . '/includes/footer.php'; ?>

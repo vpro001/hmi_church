@@ -76,7 +76,7 @@ $maps = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode(SITE['
               </div>
               <div>
                 <strong class="d-block text-forest-950 mb-1">Ministry Open Hours</strong>
-                <span class="text-muted small d-block">Monday &ndash; Saturday: 8:00 am &ndash; 5:00 pm</span>
+                <span class="text-muted small d-block">Monday &ndash; Saturday: 9:30 am &ndash; 2:00 pm</span>
                 <span class="badge bg-danger-subtle text-danger small mt-1">Sunday: CLOSED</span>
               </div>
             </li>

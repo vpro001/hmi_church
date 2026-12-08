@@ -108,7 +108,7 @@ const NAV = [
     ['key' => 'live',       'label' => 'Live',       'href' => 'live.php'],
     ['key' => 'blog',       'label' => 'Blog',       'href' => 'blog.php'],
     ['key' => 'shop',       'label' => 'Shop',       'href' => 'shop.php'],
-    ['key' => 'contact',    'label' => 'Contact',    'href' => 'contact.php'],
+    ['key' => 'donate',   'label' => 'Donate',   'href' => 'donate.php'],
 ];
 
 // Helper functions for templates to use database settings
@@ -124,7 +124,7 @@ function site_address(): string { return site_setting('site_address', 'Mercyland
 function site_hours(): string { return site_setting('site_hours', 'Monday to Saturday, 8:00 am to 5:00 pm'); }
 function facebook_url(): string { return site_setting('facebook_url', 'https://www.facebook.com/profile.php?id=61565801562860'); }
 function youtube_url(): string { return site_setting('youtube_url', 'https://youtube.com/@healingmymarriageinternational'); }
-function whatsapp_url(): string { return site_setting('whatsapp_url', 'https://wa.me/2347042226633?text=Hello%20Healing%20My-Marriage%20International,%20I%20am%20reaching%20out%20from%20your%20website%20for%20assistance.'); }
+function whatsapp_url(): string { return site_setting('whatsapp_url', 'https://wa.me/2349114155000?text=Hello%20Healing%20My-Marriage%20International,%20I%20am%20reaching%20out%20from%20your%20website%20for%20assistance.'); }
 function ga_id(): string { return site_setting('ga_id', ''); }
 function mail_enabled(): bool { return (bool)site_setting('mail_enabled', false); }
 function mail_to(): string { return site_setting('mail_to', 'info@healingmymarriage.org'); }

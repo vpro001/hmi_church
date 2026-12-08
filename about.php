@@ -38,7 +38,7 @@ require __DIR__ . '/includes/page-hero.php';
           <span class="corner br" aria-hidden="true"></span>
           <img src="<?= h(asset('img/live/img-17.jpg')) ?>" alt="Healing My-Marriage International Ministry" class="w-100 rounded-4 shadow" loading="lazy">
           <figcaption class="photo-badge">
-            <span class="n">5</span>
+            <span class="n">30+</span>
             <span class="l">Years of Ministry Experience</span>
           </figcaption>
         </figure>
@@ -47,6 +47,41 @@ require __DIR__ . '/includes/page-hero.php';
   </div>
 </section>
 
+<!-- FOUNDER'S PROFILE -->
+<section class="section section-cream2" aria-labelledby="founderTitle">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-7 reveal">
+        <p class="eyebrow">From the Founder's Heart</p>
+        <h2 id="founderTitle">About The Visionary</h2>
+        <blockquote class="founder-quote fs-5 fst-italic text-forest-950 mb-4" style="border-left: 4px solid var(--gold); padding-left: 1.5rem; line-height: 1.7;">
+          <p>The Reverend Ogboo Akujuobi is the CTM and Founder of Healing My-Marriage Int’l Ministry Inc., and was the Lead Pastor of Lifesource Sanctuary, a former CEO of Ad'be-el Int’l and Spaceage Media.</p>
+          <p>Dr Ogboo Akujuobi is a passionate teacher with depth and clarity of purpose: a celebrated author and public advocate.</p>
+          <p>He has over two decades of experience in building capacity in people for purposeful, godly living through Relationships and Leadership teachings and mentorship.</p>
+          <p>Dr Ogboo Akujuobi is married to Lovejoy, Sr. The marriage is blessed with five children, and lives in the Garden City, Nigeria.</p>
+
+        </blockquote>
+        
+        <div class="mt-4 d-flex flex-wrap gap-3">
+          <a class="btn btn-hmi-green" href="<?= h(url('shop.php')) ?>"><i class="bi bi-book-half me-1"></i> Read The Founder's Books</a>
+          <a class="btn btn-outline-forest" href="<?= h(youtube_url()) ?>" target="_blank" rel="noopener"><i class="bi bi-youtube text-danger me-1"></i> Watch Messages</a>
+        </div>
+      </div>
+      <div class="col-lg-5 reveal">
+        <figure class="founder-photo position-relative">
+          <img src="<?= h(asset('img/live/founder.jpg')) ?>" alt="Rev. Ogboo Akujuobi, PhD, founder of Healing My-Marriage International" class="img-fluid rounded-4 shadow" loading="lazy">
+          <span class="corner tl" aria-hidden="true"></span>
+          <span class="corner br" aria-hidden="true"></span>
+          <figcaption class="years">
+            <span class="n">Rev. Ogboo Akujuobi, PhD</span>
+            <span class="l">Founder HMI & Lead Counselor</span>
+          </figcaption>
+        </figure>
+      </div>
+
+    </div>
+  </div>
+</section>
 <!-- FOUNDER'S HEART -->
 <section class="section section-cream2" aria-labelledby="founderTitle">
   <div class="container">
@@ -56,17 +91,17 @@ require __DIR__ . '/includes/page-hero.php';
           <img src="<?= h(asset('img/live/founder.jpg')) ?>" alt="Rev. Ogboo Akujuobi, PhD, founder of Healing My-Marriage International" class="img-fluid rounded-4 shadow" loading="lazy">
           <span class="corner tl" aria-hidden="true"></span>
           <span class="corner br" aria-hidden="true"></span>
-          <figcaption class="years">
+          <!-- <figcaption class="years">
             <span class="n">Rev. Ogboo Akujuobi, PhD</span>
             <span class="l">Serving Overseer & Lead Counselor</span>
-          </figcaption>
+          </figcaption> -->
         </figure>
       </div>
       <div class="col-lg-7 reveal">
         <p class="eyebrow">From the Founder's Heart</p>
         <h2 id="founderTitle">Why This Ministry Exists</h2>
         <blockquote class="founder-quote fs-5 fst-italic text-forest-950 mb-4" style="border-left: 4px solid var(--gold); padding-left: 1.5rem; line-height: 1.7;">
-          “When I see a cracked marriage, a broken home, an unhappy couple with children in disarray, my heart bleeds. I know the devastation and frustration people suffer in a difficult marriage. I know the lifelong consequences on the products of that union &mdash; how they may lose happiness and fulfillment all through life, and how the same narrative may continue into the next generation if they were not rescued. I know this too well, because I was involved.”
+          “When I see a cracked marriage, a broken home, an unhappy couple with children in disarray, my heart bleeds. <br> I know the devastation and frustration people suffer in a difficult marriage. I know the lifelong consequences on the products of that union &mdash; how they may lose happiness and fulfillment all through life, and how the same narrative may continue into the next generation if they were not rescued. I know this too well, because I was involved.”
         </blockquote>
         <div class="founder-attribution">
           <p class="founder-name fw-bold mb-0 text-forest fs-5">Rev. Ogboo Akujuobi, PhD</p>
@@ -207,7 +242,9 @@ require __DIR__ . '/includes/page-hero.php';
         <span class="diy-num" aria-hidden="true">1</span>
         <div>
           <span class="diy-tag">For Singles</span>
-          <h3 class="h4">I Want to Marry (IWTM)</h3>
+          <a href="shop.php">
+            <h3 class="h4">I Want to Marry (IWTM)</h3>
+          </a>
           <p>This class covers the why, how, what, and who of marriage. It helps singles confront fears and uncertainties about eligibility, choosing the right partner, and preparing for family life. By the end of this course, participants will be equipped to make informed decisions about marriage.</p>
         </div>
       </article>
@@ -234,7 +271,9 @@ require __DIR__ . '/includes/page-hero.php';
         <span class="diy-num" aria-hidden="true">4</span>
         <div>
           <span class="diy-tag">Parenting Skills & Childcare</span>
-          <h3 class="h4">Logics of Parenting</h3>
+          <a href="shop.php">
+            <h3 class="h4">Logics of Parenting</h3>
+          </a>
           <p>This course equips parents and caregivers with biblical parenting skills, helping them raise children with strong moral and spiritual foundations.</p>
         </div>
       </article>
@@ -293,7 +332,7 @@ require __DIR__ . '/includes/page-hero.php';
       <p class="lead text-white-50">
         Marriage is not just for the individual’s enjoyments. God has derivative interest in our marriage. <b>Malachi 2:15; Genesis 1:28</b>. As itinerant missionaries, we wish to appeal to you ministers, leaders of communities, NGOs and institutions to partner with us. Consider these:
       </p>
-      
+
       <ul class="appeal-list mt-4 mb-4">
         <li>
           <i class="bi bi-exclamation-triangle-fill text-gold" aria-hidden="true"></i>

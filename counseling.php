@@ -29,7 +29,7 @@ $err = $f['errors'] ?? [];
           </div>
           <span class="badge-hmi mb-2">Stage 01</span>
           <h3 class="h5 mb-2">Initial Consultation</h3>
-          <p class="text-muted mb-0">Discuss your situation and goals with an ordained counselor to create a tailored, confidential plan.</p>
+          <p class="text-muted mb-0">Discuss your situation and goals with a trained and ordained counselor to create a tailored, confidential plan.</p>
         </div>
       </div>
 
@@ -51,7 +51,7 @@ $err = $f['errors'] ?? [];
           </div>
           <span class="badge-hmi mb-2">Stage 03</span>
           <h3 class="h5 mb-2">Follow-up & Support</h3>
-          <p class="text-muted mb-0">Receive ongoing spiritual support, practical homework, and resources to maintain your relationship's lifelong growth.</p>
+          <p class="text-muted mb-0">Receive ongoing spiritual support, practical homework, and resources to maintain your relationship's lifelong growth and prayer.</p>
         </div>
       </div>
     </div>
@@ -115,11 +115,11 @@ $err = $f['errors'] ?? [];
         <div class="card border-0 rounded-4 shadow-sm p-4 mb-4" style="background: linear-gradient(135deg, var(--forest-900), var(--forest-950)); color: #fff;">
           <div class="d-flex justify-content-between align-items-center mb-3">
             <span class="badge bg-gold text-forest-950 fw-bold px-3 py-1 rounded-pill small">Consultation Fee</span>
-            <span class="fs-4 fw-bold text-gold">₦12,500</span>
+            <span class="fs-4 fw-bold text-gold">₦17,500 / ₦30,000</span>
           </div>
           <h3 class="h5 text-white mb-2">Appointment & Consultation Fee</h3>
           <p class="small text-white-50 mb-3">
-            This Appointment/Consultation Form fee is <strong>₦12,500</strong>, payable in favour of <strong>Healing My-Marriage Int’l</strong>. This payment is what completes your registration before appointment will be secured.
+            This Appointment/Consultation Form fee is <strong>₦17,500 for a single person</strong> and <strong>₦30,000 for a couple</strong>, payable in favour of <strong>Healing My-Marriage Int’l</strong>. This payment is what completes your registration before appointment will be secured.
           </p>
           
           <div class="p-3 rounded-3 mb-3" style="background: rgba(255,255,255,0.08); border: 1px dashed rgba(212,160,23,0.4);">
@@ -138,7 +138,7 @@ $err = $f['errors'] ?? [];
 
           <div class="d-flex align-items-center gap-2 small text-white-50">
             <i class="bi bi-info-circle text-gold fs-5"></i>
-            <span>After payment, share proof via WhatsApp to <strong>+234 704 222 6633</strong> or submit the form beside.</span>
+            <span>After payment, share proof via WhatsApp to <strong>+234 911 415 5000</strong> or email us counselling@healingmymarriage.org and then submit the form beside.</span>
           </div>
         </div>
 
@@ -185,7 +185,7 @@ $err = $f['errors'] ?? [];
         <div class="form-card shadow-sm border-0 rounded-4 p-4 p-md-5 bg-white">
           <div class="d-flex justify-content-between align-items-center mb-2">
             <span class="eyebrow mb-0">Online Registration</span>
-            <span class="badge bg-forest text-gold px-3 py-1 rounded-pill small">Form Fee: ₦12,500</span>
+            <span class="badge bg-forest text-gold px-3 py-1 rounded-pill small">Form Fee: ₦17,500 (Single) / ₦30,000 (Couple)</span>
           </div>
           <h2 class="h3 mb-2" id="bookingTitle" style="font-family:var(--font-display);">Book a Counseling Session With Us</h2>
           <p class="form-privacy text-muted mb-4">Share only what you are comfortable with. All submissions are treated with strict confidentiality under our privileged pastoral care.</p>
@@ -193,6 +193,21 @@ $err = $f['errors'] ?? [];
           <form action="<?= h(url('actions/counseling.php')) ?>" method="post" novalidate>
             <?= csrf_field() ?>
             <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label fw-semibold">I am coming as</label>
+                <div class="d-flex gap-3 flex-wrap">
+                  <label class="card-select <?= (old($f,'client_type') ?: 'Single') === 'Single' ? 'active' : '' ?>" style="cursor:pointer;border:2px solid #dee2e6;border-radius:.5rem;padding:1rem 1.5rem;flex:1;min-width:140px;text-align:center">
+                    <input type="radio" name="client_type" value="Single" class="d-none"<?= (old($f,'client_type') ?: 'Single') === 'Single' ? ' checked' : '' ?>>
+                    <i class="bi bi-person fs-3 d-block mb-1"></i>
+                    <span class="fw-semibold">Single</span>
+                  </label>
+                  <label class="card-select <?= old($f,'client_type') === 'Couple' ? 'active' : '' ?>" style="cursor:pointer;border:2px solid #dee2e6;border-radius:.5rem;padding:1rem 1.5rem;flex:1;min-width:140px;text-align:center">
+                    <input type="radio" name="client_type" value="Couple" class="d-none"<?= old($f,'client_type') === 'Couple' ? ' checked' : '' ?>>
+                    <i class="bi bi-people fs-3 d-block mb-1"></i>
+                    <span class="fw-semibold">Couple</span>
+                  </label>
+                </div>
+              </div>
               <div class="col-md-6">
                 <label class="form-label fw-semibold" for="c_name">Your Full Name <span class="text-danger">*</span></label>
                 <input class="form-control<?= isset($err['name']) ? ' is-invalid' : '' ?>" id="c_name" name="name" type="text" required maxlength="100" autocomplete="name" placeholder="First and last name" value="<?= old($f, 'name') ?>">
@@ -315,4 +330,13 @@ $err = $f['errors'] ?? [];
   </div>
 </section>
 
+<script>
+document.querySelectorAll('.card-select').forEach(function(l){
+  l.addEventListener('click',function(){
+    document.querySelectorAll('.card-select').forEach(function(x){x.classList.remove('active');x.style.borderColor='#dee2e6';});
+    l.classList.add('active');l.style.borderColor='var(--bs-primary,#0d6efd)';
+    l.querySelector('input').checked=true;
+  });
+});
+</script>
 <?php require __DIR__ . '/includes/footer.php'; ?>
