@@ -16,12 +16,12 @@ $products = get_products();
 
 <?php $liveBroadcast = get_current_live(); ?>
 <?php if ($liveBroadcast): ?>
-<div class="live-announcement-strip d-flex justify-content-center align-items-center gap-3 flex-wrap">
-  <span><span class="live-dot-pulse me-1"></span> <strong>BROADCASTING LIVE NOW:</strong> <?= h($liveBroadcast['title']) ?> (<?= h(livestream_platform_label($liveBroadcast['platform'])) ?>)</span>
-  <a href="<?= h(url('live.php')) ?>" class="btn btn-sm btn-light text-danger fw-bold rounded-pill px-3 py-1 shadow-sm">
-    <i class="bi bi-play-circle-fill me-1"></i> Watch Live Broadcast
-  </a>
-</div>
+  <div class="live-announcement-strip d-flex justify-content-center align-items-center gap-3 flex-wrap">
+    <span><span class="live-dot-pulse me-1"></span> <strong>BROADCASTING LIVE NOW:</strong> <?= h($liveBroadcast['title']) ?> (<?= h(livestream_platform_label($liveBroadcast['platform'])) ?>)</span>
+    <a href="<?= h(url('live.php')) ?>" class="btn btn-sm btn-light text-danger fw-bold rounded-pill px-3 py-1 shadow-sm">
+      <i class="bi bi-play-circle-fill me-1"></i> Watch Live Broadcast
+    </a>
+  </div>
 <?php endif; ?>
 
 <!-- HERO SLIDER SECTION -->
@@ -53,7 +53,7 @@ $products = get_products();
             </div>
             <div class="col-lg-5 d-none d-md-block text-center">
               <!-- Cycle illustration built from the logo vocabulary -->
-              <svg class="cycle" viewBox="0 0 440 440" role="img" aria-label="A ring of three steps, Reposition, Refix and Rekindle, around the ministry logo">
+              <!-- <svg class="cycle" viewBox="0 0 440 440" role="img" aria-label="A ring of three steps, Reposition, Refix and Rekindle, around the ministry logo">
                 <defs>
                   <path id="arcA" d="M246 72.3 A150 150 0 0 1 361 271.3"/>
                   <path id="arcB" d="M105.1 316.4 A150 150 0 0 0 334.9 316.4"/>
@@ -73,15 +73,17 @@ $products = get_products();
                 <text><textPath href="#arcB" startOffset="50%" text-anchor="middle" dy="5">REFIX</textPath></text>
                 <text><textPath href="#arcC" startOffset="50%" text-anchor="middle">REKINDLE</textPath></text>
                 
-                <!-- Orbit accent ring -->
+                Orbit accent ring
                 <circle class="core-halo" cx="220" cy="220" r="92"/>
                 
-                <!-- Core badge circle with drop shadow -->
+                Core badge circle with drop shadow
                 <circle class="core" cx="220" cy="220" r="82" filter="url(#coreShadow)"/>
                 
-                <!-- Ministry Emblem Logo -->
+                Ministry Emblem Logo
                 <image class="cycle-logo" href="<?= h(asset('img/icon-512.png')) ?>" xlink:href="<?= h(asset('img/icon-512.png')) ?>" x="150" y="150" width="140" height="140" clip-path="url(#coreLogoClip)" preserveAspectRatio="xMidYMid meet"/>
-              </svg>
+              </svg> -->
+              <img src="<?= h(asset('img/live/three.png')) ?>" class="img-fluid rounded-4"  aria-hidden="true" alt="">
+              
             </div>
           </div>
         </div>
@@ -260,7 +262,7 @@ $products = get_products();
         <blockquote class="founder-quote">Why are we doing what we do? When I see cracked marriage. When I see broken home and unhappy couple with children in disarray my heart bleeds. I know the devastation and frustration people suffer from difficult and unbeneficial marriage. I know the seemingly lifelong consequences on the products of that union, and how such will be lost from happiness and fulfillment all through their life, and how the same narrative may continue in the next generation, if they were not rescued. I know this too well because I was involved. Don’t underestimate the ramifications of family disorder.</blockquote>
         <p class="founder-name">Rev. Ogboo Akujuobi, PhD</p>
         <p class="founder-role">Founder & Serving Overseer</p>
-        
+
         <div class="mt-4 pt-3 border-top">
           <h3 class="h6 text-forest-950 text-uppercase fw-bold letter-spacing-1 mb-3">Why Choose Our Counseling Services?</h3>
           <div class="why-choose">
@@ -328,7 +330,7 @@ $products = get_products();
     </div>
     <div class="pillars">
       <a class="pillar reveal" href="<?= h(url('counseling.php')) ?>">
-        <img src="<?= h(asset('img/live/marriage-counselling.jpg')) ?>" alt="Marriage and family counseling" loading="lazy">
+        <img src="<?= h(asset('img/live/marriage-counselling.jpg')) ?>" class="object-fit-fill" alt="Marriage and family counseling" loading="lazy">
         <div class="pillar-scrim" aria-hidden="true"></div>
         <div class="pillar-body">
           <span class="k">Counseling</span>
@@ -348,7 +350,7 @@ $products = get_products();
         </div>
       </a>
       <a class="pillar reveal" href="<?= h(url('programs.php#ministers')) ?>">
-        <img src="<?= h(asset('img/live/img-19.png')) ?>" alt="Marriage and family leadership for ministers" loading="lazy">
+        <img src="<?= h(asset('img/live/leadership1.jpeg')) ?>" alt="Marriage and family leadership for ministers" loading="lazy">
         <div class="pillar-scrim" aria-hidden="true"></div>
         <div class="pillar-body">
           <span class="k">Ministers</span>
@@ -511,7 +513,7 @@ $products = get_products();
         <?php foreach ($events as $e): ?>
           <div class="<?= $colClass ?> reveal">
             <article class="card event-card-modern border-0 shadow-sm bg-white rounded-4 overflow-hidden h-100 d-flex flex-column" id="ev-<?= h($e['id']) ?>">
-              
+
               <!-- FLYER PICTURE / MEDIA -->
               <div class="event-card-media-top position-relative">
                 <?php if (!empty($e['featured_image'])): ?>
@@ -588,27 +590,27 @@ $products = get_products();
 
             <!-- FLYER LIGHTBOX MODAL FOR THIS EVENT -->
             <?php if (!empty($e['featured_image'])): ?>
-            <div class="modal fade" id="flyerModal-home-<?= $e['id'] ?>" tabindex="-1" aria-hidden="true">
-              <div class="modal-dialog modal-dialog-centered modal-lg">
-                <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
-                  <div class="modal-header border-0 bg-forest text-white py-3">
-                    <h3 class="modal-title h6 mb-0 text-white"><i class="bi bi-image me-2 text-gold"></i> <?= h($e['title']) ?> &mdash; Flyer</h3>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                  </div>
-                  <div class="modal-body p-0 text-center bg-dark">
-                    <img src="<?= h(url($e['featured_image'])) ?>" alt="<?= h($e['title']) ?>" class="img-fluid" style="max-height:85vh; object-fit:contain;">
-                  </div>
-                  <div class="modal-footer border-0 py-2 bg-light d-flex justify-content-between">
-                    <a href="<?= h(url('event.php?slug=' . $e['slug'])) ?>" class="btn btn-sm btn-outline-forest">
-                      <i class="bi bi-arrow-right me-1"></i> View Full Event Page
-                    </a>
-                    <a href="<?= h(url($e['featured_image'])) ?>" download class="btn btn-sm btn-forest">
-                      <i class="bi bi-download me-1"></i> Download Flyer
-                    </a>
+              <div class="modal fade" id="flyerModal-home-<?= $e['id'] ?>" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-lg">
+                  <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+                    <div class="modal-header border-0 bg-forest text-white py-3">
+                      <h3 class="modal-title h6 mb-0 text-white"><i class="bi bi-image me-2 text-gold"></i> <?= h($e['title']) ?> &mdash; Flyer</h3>
+                      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-0 text-center bg-dark">
+                      <img src="<?= h(url($e['featured_image'])) ?>" alt="<?= h($e['title']) ?>" class="img-fluid" style="max-height:85vh; object-fit:contain;">
+                    </div>
+                    <div class="modal-footer border-0 py-2 bg-light d-flex justify-content-between">
+                      <a href="<?= h(url('event.php?slug=' . $e['slug'])) ?>" class="btn btn-sm btn-outline-forest">
+                        <i class="bi bi-arrow-right me-1"></i> View Full Event Page
+                      </a>
+                      <a href="<?= h(url($e['featured_image'])) ?>" download class="btn btn-sm btn-forest">
+                        <i class="bi bi-download me-1"></i> Download Flyer
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
             <?php endif; ?>
 
           </div>

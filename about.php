@@ -69,7 +69,7 @@ require __DIR__ . '/includes/page-hero.php';
       </div>
       <div class="col-lg-5 reveal">
         <figure class="founder-photo position-relative">
-          <img src="<?= h(asset('img/live/founder.jpg')) ?>" alt="Rev. Ogboo Akujuobi, PhD, founder of Healing My-Marriage International" class="img-fluid rounded-4 shadow" loading="lazy">
+          <img src="<?= h(asset('img/live/found.jpeg')) ?>" alt="Rev. Ogboo Akujuobi, PhD, founder of Healing My-Marriage International" class="img-fluid rounded-4 shadow" loading="lazy">
           <span class="corner tl" aria-hidden="true"></span>
           <span class="corner br" aria-hidden="true"></span>
           <figcaption class="years">
@@ -86,9 +86,9 @@ require __DIR__ . '/includes/page-hero.php';
 <section class="section section-cream2" aria-labelledby="founderTitle">
   <div class="container">
     <div class="row g-5 align-items-center">
-      <div class="col-lg-5 reveal">
+      <div class="col-lg-6 reveal">
         <figure class="founder-photo position-relative">
-          <img src="<?= h(asset('img/live/founder.jpg')) ?>" alt="Rev. Ogboo Akujuobi, PhD, founder of Healing My-Marriage International" class="img-fluid rounded-4 shadow" loading="lazy">
+          <img src="<?= h(asset('img/live/cracked.jpeg')) ?>" alt="Rev. Ogboo Akujuobi, PhD, founder of Healing My-Marriage International" class="img-fluid rounded-4 shadow" loading="lazy">
           <span class="corner tl" aria-hidden="true"></span>
           <span class="corner br" aria-hidden="true"></span>
           <!-- <figcaption class="years">
@@ -97,7 +97,7 @@ require __DIR__ . '/includes/page-hero.php';
           </figcaption> -->
         </figure>
       </div>
-      <div class="col-lg-7 reveal">
+      <div class="col-lg-6 reveal">
         <p class="eyebrow">From the Founder's Heart</p>
         <h2 id="founderTitle">Why This Ministry Exists</h2>
         <blockquote class="founder-quote fs-5 fst-italic text-forest-950 mb-4" style="border-left: 4px solid var(--gold); padding-left: 1.5rem; line-height: 1.7;">
@@ -316,7 +316,7 @@ require __DIR__ . '/includes/page-hero.php';
         <figure class="photo-frame mb-0" style="margin:0">
           <span class="corner tl" aria-hidden="true"></span>
           <span class="corner br" aria-hidden="true"></span>
-          <img src="<?= h(asset('img/live/dfgdf.jpg')) ?>" alt="A strengthened Christian family" class="w-100 rounded-4 shadow" loading="lazy">
+          <img src="<?= h(asset('img/live/dfgdf.jpg')) ?>" alt="A strengthened Christian family" class="w-100 rounded-4 shadow object-fit-cover" style="aspect-ratio: 1/1;" loading="lazy">
         </figure>
       </div>
     </div>
