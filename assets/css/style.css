@@ -61,6 +61,7 @@
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+html, body { overflow-x: hidden; width: 100%; position: relative; }
 body {
   font-family: var(--font-body);
   font-size: 1.0625rem;
@@ -148,6 +149,35 @@ a { text-underline-offset: 3px; }
   .nav-search input, .nav-search input:focus { width: 100%; }
   .navbar .nav-link { font-size: 1.12rem; padding: .8rem 0; }
   .navbar .nav-link.active::after { left: 0; right: auto; width: 2.5rem; bottom: .35rem; }
+
+  /* Fix mobile header z-index and backdrop-filter issues */
+  .site-header { backdrop-filter: none; z-index: 1050; }
+
+  /* Fix dropdowns in offcanvas for mobile */
+  .offcanvas .dropdown-menu {
+    position: static !important;
+    float: none !important;
+    width: 100% !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    padding-left: 1rem !important;
+    box-shadow: none !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    transform: none !important;
+  }
+  .offcanvas .dropdown-item {
+    padding: .5rem 1rem;
+    color: var(--forest-800);
+    font-size: 1rem;
+  }
+  .offcanvas .dropdown-item:hover, .offcanvas .dropdown-item:focus {
+    background-color: transparent;
+    color: var(--gold-dark);
+  }
+  .offcanvas .dropdown-toggle::after {
+    margin-left: .5rem;
+  }
 }
 
 /* ---------- Buttons ---------- */
@@ -1859,7 +1889,6 @@ a { text-underline-offset: 3px; }
 .hero-feature-card a.text-gold-lt:hover {
   color: #fff !important;
   text-decoration: underline !important;
-}
 }
 .btn-video-play-pulse {
   position: absolute;

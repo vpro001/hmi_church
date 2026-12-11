@@ -17,7 +17,7 @@ $schema = [
     '@type'    => 'Organization',
     'name'     => site_setting('site_name'),
     'url'      => base_url() . '/',
-    'logo'     => base_url() . '/assets/img/logo.jpeg',
+    'logo'     => base_url() . '/assets/img/live/three.png',
     'description' => site_setting('site_description'),
     'email'    => site_email(),
     'telephone'=> site_phones_raw()[0] ?? '+2347042226633',
@@ -85,7 +85,7 @@ $schema = [
   <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
     <div class="container-fluid">
       <a class="navbar-brand" href="<?= h(url('index.php')) ?>" aria-label="<?= h(site_setting('site_name')) ?> home">
-        <img src="<?= h(asset('img/logo.jpeg')) ?>" alt="Healing My-Marriage International Ministry, Inc. logo" width="508" height="286" class="brand-logo">
+        <img src="<?= h(asset('img/live/three.png')) ?>" alt="Healing My-Marriage International Ministry, Inc. logo" width="1048" height="1280" class="brand-logo">
       </a>
       <div class="d-flex align-items-center gap-2 ms-auto ms-lg-0 order-lg-3">
         <button class="cart-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartPanel" aria-controls="cartPanel" aria-label="Open cart">

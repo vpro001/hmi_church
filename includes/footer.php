@@ -25,7 +25,7 @@
     <div class="row g-5">
       <div class="col-lg-4">
         <a class="footer-logo" href="<?= h(url('index.php')) ?>" aria-label="Home">
-          <img src="<?= h(asset('img/logo.jpeg')) ?>" alt="Healing My-Marriage International Ministry, Inc." width="508" height="286" loading="lazy">
+          <img src="<?= h(asset('img/live/three.png')) ?>" alt="Healing My-Marriage International Ministry, Inc." width="1048" height="1280" loading="lazy">
         </a>
         <p class="mt-3">At Healing My-Marriage International Ministry (HMI), we understand that marriage is a journey filled with both beautiful moments and challenging times. We are poised to build families of God through biblical and vertical solutions.</p>
         <div class="d-flex gap-3 social">
