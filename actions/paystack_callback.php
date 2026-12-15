@@ -53,6 +53,19 @@ if (!empty($verify['status'])) {
         [$paymentRef, $order['id']]
     );
 
+    // If this was a counseling order, save the submission now
+    if (!empty($order['notes'])) {
+        $data = json_decode($order['notes'], true);
+        if ($data && isset($data['name']) && isset($data['email'])) {
+            save_submission('counseling', $data);
+            send_notification(
+                'New counseling request: ' . $data['name'],
+                "Name: {$data['name']}\nPartner: " . ($data['partner'] ?? '') . "\nEmail: {$data['email']}\nPhone: {$data['phone']}\nClient: " . ($data['metadata']['client_type'] ?? '') . "\nSituation: {$data['status']}\nConcern: {$data['topic']}\nMeeting: {$data['mode']}\n\n{$data['message']}",
+                $data['email']
+            );
+        }
+    }
+
     // Log customer activity
     if (!empty($order['user_id'])) {
         log_activity((int)$order['user_id'], 'customer', 'payment_success', "Paystack payment of ₦{$order['total']} verified for order {$order['order_ref']} (Ref: {$paymentRef})");
@@ -71,8 +84,9 @@ if (!empty($verify['status'])) {
         $body .= "- {$item['qty']}x {$item['product_title']} (" . money($item['price']) . ")\n";
     }
     $body .= "\nPlease dispatch e-books to customer email.";
-    
+
     send_notification('Order Paid - ' . $order['order_ref'], $body, $order['customer_email']);
+
 
     // Clear client-side cart
     $_SESSION['clear_cart'] = true;

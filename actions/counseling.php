@@ -1,11 +1,18 @@
 <?php
-require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/paystack.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: ' . url('counseling.php'), true, 303);
     exit;
 }
 $back = url('counseling.php');
+
+if (!customer_check()) {
+    $_SESSION['redirect_after_login'] = 'counseling.php';
+    flash('danger', 'You must be signed in to book a counseling session.');
+    redirect('login.php?redirect=' . urlencode('counseling.php'));
+}
 
 if (!csrf_valid()) {
     flash('danger', 'Your session expired. Please try again.');
@@ -16,6 +23,11 @@ if (too_fast_or_spam()) {
     redirect_back($back, '#request');
 }
 
+$user = customer_user();
+
+$clientType = clean_line($_POST['client_type'] ?? 'Single', 20);
+$fee = ($clientType === 'Couple') ? 30000 : 17500;
+
 $data = [
     'name'    => clean_line($_POST['name'] ?? '', 100),
     'partner' => clean_line($_POST['partner'] ?? '', 100),
@@ -25,7 +37,13 @@ $data = [
     'topic'   => clean_line($_POST['topic'] ?? '', 60),
     'mode'    => clean_line($_POST['mode'] ?? '', 30),
     'message' => clean_text($_POST['message'] ?? '', 1500),
-    'metadata' => ['client_type' => clean_line($_POST['client_type'] ?? '', 20)],
+    'metadata' => [
+        'client_type' => $clientType,
+        'fee' => $fee,
+        'mode' => $data['mode'],
+        'topic' => $data['topic'],
+        'status' => $data['status']
+    ],
 ];
 
 $errors = [];
@@ -39,17 +57,51 @@ if ($errors) {
     redirect_back($back, '#request');
 }
 
-$_SESSION['last_submit'] = time();
-$saved = save_submission('counseling', $data);
-send_notification(
-    'New counseling request: ' . $data['name'],
-    "Name: {$data['name']}\nPartner: {$data['partner']}\nEmail: {$data['email']}\nPhone: {$data['phone']}\nClient: {$data['metadata']['client_type']}\nSituation: {$data['status']}\nConcern: {$data['topic']}\nMeeting: {$data['mode']}\n\n{$data['message']}",
-    $data['email']
-);
+// Create an order for the counseling fee
+$orderData = [
+    'user_id' => $user['id'],
+    'name' => $data['name'],
+    'email' => $data['email'],
+    'phone' => $data['phone'],
+    'address' => $user['address'] ?? '',
+    'subtotal' => $fee,
+    'total' => $fee,
+    'notes' => json_encode($data),
+    'items' => [
+        [
+            'title' => 'Counseling Session (' . $clientType . ')',
+            'slug' => 'counseling-' . strtolower($clientType),
+            'price' => $fee,
+            'qty' => 1,
+            'subtotal' => $fee
+        ]
+    ]
+];
 
-if ($saved) {
-    flash('success', 'Thank you, ' . strtok($data['name'], ' ') . '. Your request has been received and someone will be in touch with you soon.');
-} else {
-    flash('danger', 'We could not save your request just now. Please call ' . SITE['phones'][0] . ' instead.', $data);
+$order = create_order($orderData);
+if (!$order) {
+    flash('danger', 'Could not initiate counseling order. Please try again.');
+    redirect_back($back, '#request');
 }
-redirect_back($back, '');
+
+// Initialize Payment
+$callbackUrl = url('actions/paystack_callback.php');
+$init = paystack_initialize_transaction([
+    'id' => $order['id'],
+    'order_ref' => $order['ref'],
+    'user_id' => $user['id'],
+    'customer_name' => $data['name'],
+    'customer_email' => $data['email'],
+    'customer_phone' => $data['phone'],
+    'total' => $fee
+], $callbackUrl);
+
+if (!$init['status']) {
+    flash('danger', 'Payment error: ' . $init['message']);
+    redirect_back($back, '#request');
+}
+
+Database::execute("UPDATE orders SET payment_reference = ? WHERE id = ?", [$init['reference'], $order['id']]);
+
+header('Location: ' . $init['authorization_url'], true, 303);
+exit;

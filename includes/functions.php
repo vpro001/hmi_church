@@ -552,6 +552,14 @@ function get_user_orders(int $userId): array
     return Database::fetchAll("SELECT * FROM orders WHERE user_id = ? ORDER BY created_at DESC", [$userId]);
 }
 
+function get_user_counseling_requests(int $userId): array
+{
+    return Database::fetchAll(
+        "SELECT * FROM orders WHERE user_id = ? AND notes LIKE '%\"client_type\"%' ORDER BY created_at DESC",
+        [$userId]
+    );
+}
+
 /* ---------- Auth Helpers ---------- */
 
 function is_customer(): bool

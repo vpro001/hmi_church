@@ -9,7 +9,11 @@ require_once __DIR__ . '/includes/db.php';
 customer_require_login();
 
 $user = customer_user();
-$orders = get_user_orders($user['id']);
+// Counseling sessions are tracked in the dedicated Counseling tab; keep "My Orders" for shop purchases only
+$orders = array_values(array_filter(
+    get_user_orders($user['id']),
+    fn($o) => !str_contains((string)($o['notes'] ?? ''), '"client_type"')
+));
 
 $viewOrderId = isset($_GET['order']) ? (int)$_GET['order'] : 0;
 $viewOrder = null;
@@ -45,6 +49,7 @@ require __DIR__ . '/includes/page-hero.php';
         <nav class="acct-nav" aria-label="Account navigation">
           <a href="<?= h(url('account.php')) ?>" class="active"><i class="bi bi-grid-fill" aria-hidden="true"></i> Dashboard</a>
           <a href="<?= h(url('account.php#orders')) ?>"><i class="bi bi-bag-fill" aria-hidden="true"></i> My Orders</a>
+          <a href="<?= h(url('account.php#counseling')) ?>"><i class="bi bi-heart-pulse-fill" aria-hidden="true"></i> Counseling</a>
           <a href="<?= h(url('account.php#profile')) ?>"><i class="bi bi-person-fill" aria-hidden="true"></i> Profile</a>
           <a href="<?= h(url('account.php#security')) ?>"><i class="bi bi-shield-lock-fill" aria-hidden="true"></i> Security</a>
           <a href="<?= h(url('logout.php')) ?>" class="logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout</a>
@@ -165,7 +170,25 @@ require __DIR__ . '/includes/page-hero.php';
           </div>
           <?php elseif ($viewOrder['status'] === 'paid'): ?>
           <div class="p-3 rounded bg-success bg-opacity-10 text-success small">
-            <i class="bi bi-check-circle-fill me-1"></i> Paid in full. E-books dispatched to <?= h($viewOrder['customer_email']) ?>.
+            <i class="bi bi-check-circle-fill me-1"></i> Paid in full.
+            <?php
+              $isCounseling = str_contains($viewOrderItems[0]['product_title'] ?? '', 'Counseling');
+              if ($isCounseling):
+            ?>
+               Counseling request received and processing. Our team will contact you soon.
+               <?php if (!empty($viewOrder['notes'])):
+                 $cData = json_decode($viewOrder['notes'], true);
+               ?>
+               <hr class="my-2">
+               <div class="row g-2">
+                 <div class="col-6"><strong>Client Type:</strong><br><?= h($cData['metadata']['client_type'] ?? 'N/A') ?></div>
+                 <div class="col-6"><strong>Mode:</strong><br><?= h($cData['mode'] ?? 'N/A') ?></div>
+                 <div class="col-12"><strong>Concern:</strong><br><?= h($cData['topic'] ?? 'N/A') ?></div>
+               </div>
+               <?php endif; ?>
+            <?php else: ?>
+              E-books dispatched to <?= h($viewOrder['customer_email']) ?>.
+            <?php endif; ?>
           </div>
           <?php endif; ?>
         </div>
@@ -209,6 +232,66 @@ require __DIR__ . '/includes/page-hero.php';
         </div>
         <?php else: ?>
         <div class="empty-state"><i class="bi bi-bag" aria-hidden="true"></i><h3 class="mt-3">No orders yet</h3><p class="mx-auto mb-3">When you order an e-book, it will show up here.</p><a href="<?= h(url('shop.php')) ?>" class="btn btn-hmi-green">Browse Shop</a></div>
+        <?php endif; ?>
+      </section>
+
+      <!-- Counseling Requests -->
+      <section id="counseling" class="mb-5">
+        <div class="section-head mb-3" style="max-width:none">
+          <p class="eyebrow">Your sessions</p>
+          <h2 class="h3 mb-0">Counseling Requests</h2>
+        </div>
+
+        <?php
+        $counselingRequests = get_user_counseling_requests($user['id']);
+        ?>
+        <?php if ($counselingRequests): ?>
+        <div class="acct-card p-lg-2">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle acct-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Client Type</th>
+                  <th>Mode</th>
+                  <th>Concern</th>
+                  <th>Status</th>
+                  <th class="text-end">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <?php foreach ($counselingRequests as $req):
+                  $meta = json_decode($req['notes'], true) ?? [];
+                ?>
+                <tr>
+                  <td><?= fmt_date($req['created_at'], 'M j, Y g:i a') ?></td>
+                  <td><?= h($meta['metadata']['client_type'] ?? 'N/A') ?></td>
+                  <td><?= h($meta['mode'] ?? 'N/A') ?></td>
+                  <td><?= h($meta['topic'] ?? 'N/A') ?></td>
+                  <td>
+                    <?php if ($req['status'] === 'paid'): ?>
+                      <span class="badge bg-success">Paid · In Processing</span>
+                    <?php elseif ($req['status'] === 'pending'): ?>
+                      <span class="badge bg-warning text-dark">Awaiting Payment</span>
+                    <?php else: ?>
+                      <span class="badge bg-secondary"><?= h(ucfirst($req['status'])) ?></span>
+                    <?php endif; ?>
+                  </td>
+                  <td class="text-end">
+                    <?php if ($req['status'] === 'pending'): ?>
+                      <a href="<?= h(url('actions/order_pay.php?id=' . $req['id'])) ?>" class="btn btn-sm btn-hmi-red">Pay Now</a>
+                    <?php else: ?>
+                      <a href="<?= h(url('account.php?order=' . $req['id'])) ?>" class="btn btn-sm btn-hmi-outline">Details</a>
+                    <?php endif; ?>
+                  </td>
+                </tr>
+                <?php endforeach; ?>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <?php else: ?>
+        <div class="empty-state"><i class="bi bi-heart-pulse" aria-hidden="true"></i><h3 class="mt-3">No counseling requests yet</h3><p class="mx-auto mb-3">Book a counseling session to see it here.</p><a href="<?= h(url('counseling.php')) ?>" class="btn btn-hmi-green">Book Session</a></div>
         <?php endif; ?>
       </section>
 

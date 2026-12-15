@@ -6,7 +6,7 @@
 
 class Database {
     private static ?mysqli $conn = null;
-    
+                     
     private function __construct() {}
     
     public static function getConnection(): mysqli {

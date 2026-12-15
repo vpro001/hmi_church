@@ -105,12 +105,12 @@ require __DIR__ . '/includes/page-hero.php';
                   <?php foreach ($items as $item): ?>
                   <tr>
                     <td>
-                      <div class="fw-semibold"><?= h($item['product_title']) ?></div>
-                      <small class="text-muted">Digital E-Book (PDF)</small>
+                      <div class="fw-semibold"><?= h($item['product_title'] ?? 'N/A') ?></div>
+                      <small class="text-muted"><?= str_contains($item['product_title'] ?? '', 'Counseling') ? 'Counseling Session' : 'Digital E-Book (PDF)' ?></small>
                     </td>
-                    <td class="text-center"><?= (int)$item['qty'] ?></td>
-                    <td class="text-end"><?= money($item['price']) ?></td>
-                    <td class="text-end fw-semibold"><?= money($item['subtotal']) ?></td>
+                    <td class="text-center"><?= (int)($item['qty'] ?? 0) ?></td>
+                    <td class="text-end"><?= money((int)($item['price'] ?? 0)) ?></td>
+                    <td class="text-end fw-semibold"><?= money((int)($item['subtotal'] ?? 0)) ?></td>
                   </tr>
                   <?php endforeach; ?>
                 </tbody>

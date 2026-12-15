@@ -115,7 +115,7 @@ $err = $f['errors'] ?? [];
         <div class="card border-0 rounded-4 shadow-sm p-4 mb-4" style="background: linear-gradient(135deg, var(--forest-900), var(--forest-950)); color: #fff;">
           <div class="d-flex justify-content-between align-items-center mb-3">
             <span class="badge bg-gold text-forest-950 fw-bold px-3 py-1 rounded-pill small">Consultation Fee</span>
-            <span class="fs-4 fw-bold text-gold">₦17,500 / ₦30,000</span>
+            <span class="fs-4 fw-bold text-gold" id="feeDisplay">₦17,500 / ₦30,000</span>
           </div>
           <h3 class="h5 text-white mb-2">Appointment & Consultation Fee</h3>
           <p class="small text-white-50 mb-3">
@@ -185,7 +185,7 @@ $err = $f['errors'] ?? [];
         <div class="form-card shadow-sm border-0 rounded-4 p-4 p-md-5 bg-white">
           <div class="d-flex justify-content-between align-items-center mb-2">
             <span class="eyebrow mb-0">Online Registration</span>
-            <span class="badge bg-forest text-gold px-3 py-1 rounded-pill small">Form Fee: ₦17,500 (Single) / ₦30,000 (Couple)</span>
+            <span class="badge bg-forest text-gold px-3 py-1 rounded-pill small">Form Fee: ₦<span id="formfee2"></span></span>
           </div>
           <h2 class="h3 mb-2" id="bookingTitle" style="font-family:var(--font-display);">Book a Counseling Session With Us</h2>
           <p class="form-privacy text-muted mb-4">Share only what you are comfortable with. All submissions are treated with strict confidentiality under our privileged pastoral care.</p>
@@ -197,12 +197,12 @@ $err = $f['errors'] ?? [];
                 <label class="form-label fw-semibold">I am coming as</label>
                 <div class="d-flex gap-3 flex-wrap">
                   <label class="card-select <?= (old($f,'client_type') ?: 'Single') === 'Single' ? 'active' : '' ?>" style="cursor:pointer;border:2px solid #dee2e6;border-radius:.5rem;padding:1rem 1.5rem;flex:1;min-width:140px;text-align:center">
-                    <input type="radio" name="client_type" value="Single" class="d-none"<?= (old($f,'client_type') ?: 'Single') === 'Single' ? ' checked' : '' ?>>
+                    <input type="radio" name="client_type" id="cli_type" value="Single" class="d-none"<?= (old($f,'client_type') ?: 'Single') === 'Single' ? ' checked' : '' ?>>
                     <i class="bi bi-person fs-3 d-block mb-1"></i>
                     <span class="fw-semibold">Single</span>
                   </label>
                   <label class="card-select <?= old($f,'client_type') === 'Couple' ? 'active' : '' ?>" style="cursor:pointer;border:2px solid #dee2e6;border-radius:.5rem;padding:1rem 1.5rem;flex:1;min-width:140px;text-align:center">
-                    <input type="radio" name="client_type" value="Couple" class="d-none"<?= old($f,'client_type') === 'Couple' ? ' checked' : '' ?>>
+                    <input type="radio" name="client_type" id="cli_type2" value="Couple" class="d-none"<?= old($f,'client_type') === 'Couple' ? ' checked' : '' ?>>
                     <i class="bi bi-people fs-3 d-block mb-1"></i>
                     <span class="fw-semibold">Couple</span>
                   </label>
@@ -295,6 +295,26 @@ $err = $f['errors'] ?? [];
 
     </div>
   </div>
+
+  <script>
+    const fees = {single: "₦17,500", couple: "₦30,000"};
+
+    function updateCounselFee(){
+      const checked = document.querySelector('input[name="client_type"]:checked');
+      const formFee2 = document.getElementById("formfee2");
+      const feeDisplay = document.getElementById("feeDisplay");
+      if(checked && fees[checked.value.toLowerCase()]){
+        const fee = fees[checked.value.toLowerCase()];
+        formFee2.textContent = fee.replace("₦","");
+        feeDisplay.textContent = fee;
+      } else {
+        formFee2.textContent = "";
+        feeDisplay.textContent = "₦17,500 / ₦30,000";
+      }
+    }
+    document.addEventListener('DOMContentLoaded', updateCounselFee);
+  </script>
+
 </section>
 
 <!-- FREQUENTLY ASKED QUESTIONS -->
@@ -324,7 +344,7 @@ $err = $f['errors'] ?? [];
       </div>
       <div class="accordion-item">
         <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">What is the consultation fee and how do I pay?</button></h3>
-        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">The Appointment/Consultation Form fee is ₦12,500 payable to Healing My-Marriage Int’l, Account: 2305613200, United Bank for Africa (UBA). Payment completes your registration and secures your session.</div></div>
+        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">The Appointment/Consultation Form fee is <strong>₦17,500 for a single person</strong> and <strong>₦30,000 for a couple</strong>, payable to Healing My-Marriage Int’l, Account: 2305613200, United Bank for Africa (UBA). Payment completes your registration and secures your session.</div></div>
       </div>
     </div>
   </div>
@@ -336,6 +356,7 @@ document.querySelectorAll('.card-select').forEach(function(l){
     document.querySelectorAll('.card-select').forEach(function(x){x.classList.remove('active');x.style.borderColor='#dee2e6';});
     l.classList.add('active');l.style.borderColor='var(--bs-primary,#0d6efd)';
     l.querySelector('input').checked=true;
+    if(typeof updateCounselFee === 'function'){ updateCounselFee(); }
   });
 });
 </script>
